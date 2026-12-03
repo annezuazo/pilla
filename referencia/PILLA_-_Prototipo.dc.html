@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box;margin:0;padding:0;} .fs::-webkit-scrollbar{display:none;} button{font-family:inherit;}</style>
+</helmet>
+
+<div style="min-height:100vh;background:#e7e5df;display:flex;flex-direction:column;align-items:center;gap:16px;padding:40px 20px;font-family:'Archivo',-apple-system,sans-serif;">
+  <div style="text-align:center;">
+    <div style="font:700 22px 'Space Grotesk';letter-spacing:-.02em;color:#14130f;">PILLA · prototipo interactivo</div>
+    <div style="font:500 12px 'JetBrains Mono',monospace;color:rgba(20,19,15,.55);margin-top:6px;">Toca para navegar · cambia el color en <strong>Ajustes</strong> (el círculo de color arriba a la derecha)</div>
+  </div>
+
+  <div style="width:362px;height:744px;background:#0c0c0b;border-radius:50px;padding:10px;box-shadow:0 26px 70px rgba(0,0,0,.28);flex:none;">
+    <div class="fs" style="width:100%;height:100%;border-radius:40px;overflow:hidden;position:relative;background:#f4efe6;color:var(--ac);display:flex;flex-direction:column;--ac:{{ accent }};--line:{{ accentLine }};--mid:{{ accentMid }};--soft:{{ accentSoft }};">
+
+      <!-- STATUS BAR -->
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:15px 24px 4px;font:600 14px 'Archivo';flex:none;z-index:2;"><span>9:41</span><div style="display:flex;gap:7px;align-items:center;"><span style="font:700 10px 'Archivo';">5G</span><div style="width:22px;height:11px;border:1.5px solid var(--ac);border-radius:3px;position:relative;"><div style="position:absolute;top:1.5px;bottom:1.5px;left:1.5px;width:11px;background:var(--ac);border-radius:1px;"></div></div></div></div>
+
+      <!-- ===== LOGIN ===== -->
+      <sc-if value="{{ isLogin }}" hint-placeholder-val="{{ true }}">
+        <div style="flex:1;display:flex;flex-direction:column;min-height:0;padding:0 26px;position:relative;">
+          <div style="position:absolute;inset:0;overflow:hidden;opacity:.07;pointer-events:none;"><div style="position:absolute;top:110px;left:-26px;font:700 152px/0.8 'Space Grotesk';letter-spacing:-.06em;">−60%</div></div>
+          <div style="margin-top:66px;position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:24px;">
+            <div style="width:104px;height:104px;background:var(--ac);border-radius:30px;display:flex;align-items:center;justify-content:center;font:700 60px 'Space Grotesk';color:#f7f3ec;transform:rotate(-7deg);box-shadow:0 0 0 8px #f4efe6,0 0 0 11px var(--line);">%</div>
+            <div style="font:700 84px/0.82 'Space Grotesk';letter-spacing:-.05em;">PILLA</div>
+          </div>
+          <div style="margin-top:auto;padding-bottom:30px;display:flex;flex-direction:column;gap:10px;position:relative;">
+            <button onClick="{{ goInicio }}" style="width:100%;padding:17px;background:var(--ac);color:#f7f3ec;border:none;border-radius:14px;font:700 15px 'Space Grotesk';cursor:pointer;">Continuar con Apple</button>
+            <button onClick="{{ goInicio }}" style="width:100%;padding:17px;background:transparent;color:var(--ac);border:1px solid var(--line);border-radius:14px;font:700 15px 'Space Grotesk';cursor:pointer;">Continuar con Google</button>
+            <button onClick="{{ goRegistro }}" style="width:100%;padding:17px;background:transparent;color:var(--ac);border:1px solid var(--line);border-radius:14px;font:700 15px 'Space Grotesk';cursor:pointer;">Email</button>
+            <div style="font:400 12px/1.4 'Archivo';color:var(--mid);text-align:center;margin-top:8px;">Al continuar aceptas los términos y la política de privacidad.</div>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- ===== REGISTRO ===== -->
+      <sc-if value="{{ isRegistro }}" hint-placeholder-val="{{ false }}">
+        <div class="fs" style="flex:1;display:flex;flex-direction:column;min-height:0;overflow-y:auto;padding:0 26px;">
+          <div style="display:flex;align-items:center;padding:4px 0 2px;flex:none;"><span onClick="{{ goBack }}" style="font:400 24px/1 'Space Grotesk';cursor:pointer;">‹</span></div>
+          <div style="margin-top:8px;display:flex;flex-direction:column;align-items:flex-start;gap:18px;">
+            <div style="width:62px;height:62px;background:var(--ac);border-radius:19px;display:flex;align-items:center;justify-content:center;font:700 36px 'Space Grotesk';color:#f7f3ec;transform:rotate(-7deg);box-shadow:0 0 0 5px #f4efe6,0 0 0 7px var(--line);">%</div>
+            <div style="font:700 44px/0.9 'Space Grotesk';letter-spacing:-.04em;">Crea tu radar</div>
+          </div>
+          <div style="margin-top:26px;display:flex;flex-direction:column;gap:14px;">
+            <div>
+              <div style="font:600 10px 'JetBrains Mono',monospace;letter-spacing:.14em;color:var(--mid);margin-bottom:8px;">CORREO ELECTRÓNICO</div>
+              <div style="background:#faf7f1;border:1px solid var(--line);border-radius:12px;padding:14px 15px;font:400 15px 'Archivo';color:var(--mid);">hola@correo.com</div>
+            </div>
+            <div>
+              <div style="font:600 10px 'JetBrains Mono',monospace;letter-spacing:.14em;color:var(--mid);margin-bottom:8px;">CONTRASEÑA</div>
+              <div style="display:flex;align-items:center;gap:10px;background:#faf7f1;border:1px solid var(--line);border-radius:12px;padding:14px 15px;">
+                <span style="flex:1;font:400 15px 'Archivo';color:var(--ac);letter-spacing:.06em;">{{ passText }}</span>
+                <span onClick="{{ togglePass }}" style="cursor:pointer;display:flex;flex:none;color:var(--mid);">
+                  <sc-if value="{{ hidePass }}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="2.6"/></svg></sc-if>
+                  <sc-if value="{{ showPass }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12s3.5-7 10-7c2 0 3.7.6 5.2 1.5M22 12s-3.5 7-10 7c-2 0-3.7-.6-5.2-1.5"/><path d="M9.9 9.9a3 3 0 004.2 4.2"/><line x1="3" y1="3" x2="21" y2="21"/></svg></sc-if>
+                </span>
+              </div>
+            </div>
+            <button onClick="{{ goOnboarding }}" style="width:100%;margin-top:6px;padding:17px;background:var(--ac);color:#f7f3ec;border:none;border-radius:14px;font:700 15px 'Space Grotesk';letter-spacing:.01em;cursor:pointer;">CREAR CUENTA</button>
+          </div>
+          <div style="display:flex;align-items:center;gap:14px;margin:22px 0 18px;"><div style="flex:1;height:1px;background:var(--line);"></div><span style="font:400 13px 'Archivo';color:var(--mid);">o</span><div style="flex:1;height:1px;background:var(--line);"></div></div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <button onClick="{{ goOnboarding }}" style="display:flex;align-items:center;justify-content:center;gap:11px;width:100%;padding:15px;background:#faf7f1;color:var(--ac);border:1px solid var(--line);border-radius:14px;font:700 14px 'Space Grotesk';cursor:pointer;"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.2c0 5-3.4 8.3-8.5 8.3a8.5 8.5 0 110-17c2.3 0 4.2.85 5.7 2.2l-2.4 2.3C14.4 7.5 13.3 7.1 12 7.1a5 5 0 100 9.9c2.7 0 4.4-1.6 4.7-3.8H12v-3z"/></svg>Continuar con Google</button>
+            <button onClick="{{ goOnboarding }}" style="display:flex;align-items:center;justify-content:center;gap:11px;width:100%;padding:15px;background:#faf7f1;color:var(--ac);border:1px solid var(--line);border-radius:14px;font:700 14px 'Space Grotesk';cursor:pointer;"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.8c0-2.1 1.7-3.1 1.8-3.2-1-1.4-2.5-1.6-3-1.7-1.3-.13-2.5.76-3.1.76-.6 0-1.6-.74-2.6-.72-1.4.02-2.6.8-3.3 2-1.4 2.5-.36 6.1 1 8.1.66 1 1.4 2.1 2.5 2 1-.04 1.4-.66 2.6-.66 1.2 0 1.5.66 2.6.64 1.1-.02 1.8-1 2.5-2 .77-1.1 1.1-2.2 1.1-2.3-.02-.01-2.1-.81-2.1-3.2zM14.5 6.3c.55-.67.92-1.6.82-2.5-.79.03-1.7.53-2.3 1.2-.49.6-.94 1.5-.82 2.4.87.07 1.77-.45 2.3-1.1z"/></svg>Continuar con Apple</button>
+          </div>
+          <div style="text-align:center;padding:22px 0 26px;font:400 12px 'Archivo';color:var(--mid);">¿Ya tienes cuenta? <strong onClick="{{ goLogin }}" style="color:var(--ac);cursor:pointer;">Inicia sesión</strong></div>
+        </div>
+      </sc-if>
+
+      <!-- ===== ONBOARDING ===== -->
+      <sc-if value="{{ isOnboarding }}" hint-placeholder-val="{{ false }}">
+        <div style="flex:1;display:flex;flex-direction:column;min-height:0;">
+          <div style="padding:14px 26px 4px;flex:none;">
+            <div style="font:600 10px 'JetBrains Mono',monospace;letter-spacing:.16em;color:var(--mid);">PASO 1 DE 1 · CONFIGURA TU RADAR</div>
+            <div style="font:700 38px/0.92 'Space Grotesk';letter-spacing:-.04em;margin-top:12px;">Elige tus tiendas favoritas</div>
+            <div style="font:400 13px/1.45 'Archivo';color:var(--mid);margin-top:10px;">Las seguiremos por ti y tu pantalla de inicio se llenará de sus rebajas y chollazos.</div>
+          </div>
+          <div class="fs" style="padding:18px 26px 0;flex:1;overflow-y:auto;">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+              <sc-for list="{{ onbStores }}" as="o" hint-placeholder-count="8">
+                <div onClick="{{ o.toggle }}" style="display:flex;align-items:center;gap:11px;padding:13px 14px;border-radius:14px;cursor:pointer;border:1px solid var(--line);background:{{ o.bg }};color:{{ o.fg }};">
+                  <div style="width:30px;height:30px;border-radius:8px;flex:none;display:flex;align-items:center;justify-content:center;font:700 14px 'Space Grotesk';border:1px solid {{ o.chipBorder }};background:{{ o.chipBg }};color:{{ o.chipFg }};">{{ o.initial }}</div>
+                  <span style="font:600 14px 'Space Grotesk';flex:1;min-width:0;">{{ o.name }}</span>
+                  <sc-if value="{{ o.picked }}" hint-placeholder-val="{{ false }}"><span style="font:700 13px 'Space Grotesk';">✓</span></sc-if>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+          <div style="padding:14px 26px 26px;flex:none;">
+            <button onClick="{{ goInicio }}" style="width:100%;padding:18px;background:var(--ac);color:#f7f3ec;border:none;border-radius:14px;font:700 15px 'Space Grotesk';letter-spacing:.01em;cursor:pointer;opacity:{{ onbBtnOpacity }};">EMPEZAR · {{ onbCountLabel }}</button>
+            <div onClick="{{ goInicio }}" style="text-align:center;font:500 12px 'Archivo';color:var(--mid);margin-top:14px;cursor:pointer;">Saltar de momento</div>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- ===== INICIO ===== -->
+      <sc-if value="{{ isInicio }}" hint-placeholder-val="{{ false }}">
+        <div style="flex:1;display:flex;flex-direction:column;min-height:0;">
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 22px 14px;flex:none;">
+            <div style="display:flex;align-items:center;gap:9px;"><div style="width:32px;height:32px;background:var(--ac);border-radius:10px;display:flex;align-items:center;justify-content:center;font:700 17px 'Space Grotesk';color:#f7f3ec;transform:rotate(-7deg);box-shadow:0 0 0 3px #f4efe6,0 0 0 4px var(--line);">%</div><div style="font:700 27px/0.9 'Space Grotesk';letter-spacing:-.05em;">PILLA</div></div>
+            <div style="display:flex;gap:10px;align-items:center;"><div onClick="{{ goFrancotirador }}" title="Rastrear un producto" style="width:36px;height:36px;border:1px solid var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="10" cy="10" r="6.2"/><line x1="10" y1="0.6" x2="10" y2="4"/><line x1="10" y1="16" x2="10" y2="19.4"/><line x1="0.6" y1="10" x2="4" y2="10"/><line x1="16" y1="10" x2="19.4" y2="10"/><circle cx="10" cy="10" r="1.4" fill="currentColor" stroke="none"/></svg></div><div onClick="{{ goBuscador }}" style="width:36px;height:36px;border:1px solid var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="5.5"/><line x1="12.2" y1="12.2" x2="16" y2="16"/></svg></div><div onClick="{{ goAjustes }}" title="Color de la app" style="width:36px;height:36px;border-radius:50%;background:var(--ac);cursor:pointer;box-shadow:0 0 0 2px #f4efe6,0 0 0 3px var(--line);"></div></div>
+          </div>
+          <div style="display:flex;gap:7px;padding:0 22px 8px;flex:none;"><span style="font:600 12px 'Space Grotesk';padding:8px 13px;background:var(--ac);color:#f7f3ec;border-radius:8px;">TODO</span><span style="font:500 12px 'Space Grotesk';padding:8px 13px;border:1px solid var(--line);border-radius:8px;">MODA</span><span style="font:500 12px 'Space Grotesk';padding:8px 13px;border:1px solid var(--line);border-radius:8px;">DEPORTE</span><span style="font:500 12px 'Space Grotesk';padding:8px 13px;border:1px solid var(--line);border-radius:8px;">BELLEZA</span></div>
+          <div onClick="{{ hero.open }}" style="margin:10px 18px 4px;background:var(--ac);color:#f7f3ec;border-radius:20px;padding:18px;flex:none;cursor:pointer;">
+            <div style="display:flex;justify-content:space-between;align-items:center;"><span style="font:600 10px 'JetBrains Mono',monospace;letter-spacing:.16em;background:#f7f3ec;color:var(--ac);padding:4px 8px;border-radius:4px;">CHOLLAZO</span><span style="font:500 10px 'JetBrains Mono',monospace;letter-spacing:.1em;opacity:.6;">SCORE {{ hero.score }}</span></div>
+            <div style="font:700 68px/0.85 'Space Grotesk';letter-spacing:-.04em;margin:14px 0 6px;">−{{ hero.off }}%</div>
+            <div style="display:flex;justify-content:space-between;align-items:flex-end;"><div><div style="font:600 13px 'Space Grotesk';">{{ hero.store }}</div><div style="font:400 12px/1.3 'Archivo';opacity:.72;margin-top:4px;">{{ hero.head }}</div></div><div style="font:500 11px/1.3 'JetBrains Mono',monospace;text-align:right;opacity:.78;">{{ hero.ends }}</div></div>
+          </div>
+          <div class="fs" style="padding:8px 22px 0;flex:1;overflow-y:auto;">
+            <div style="font:600 10px 'JetBrains Mono',monospace;letter-spacing:.14em;color:var(--mid);padding:8px 0;">TUS TIENDAS EN REBAJAS</div>
+            <sc-for list="{{ list }}" as="d" hint-placeholder-count="3"><div onClick="{{ d.open }}" style="display:flex;align-items:center;gap:14px;padding:14px 0;border-top:1px solid var(--line);cursor:pointer;"><div style="font:700 32px/0.85 'Space Grotesk';letter-spacing:-.03em;min-width:72px;">−{{ d.off }}%</div><div style="flex:1;min-width:0;"><div style="font:600 14px 'Space Grotesk';">{{ d.store }}</div><div style="font:400 12px/1.3 'Archivo';color:var(--mid);margin-top:5px;">{{ d.window }} · {{ d.ends }}</div></div></div></sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- ===== CHOLLAZOS ===== -->
+      <sc-if value="{{ isChollazos }}" hint-placeholder-val="{{ false }}">
+        <div style="flex:1;display:flex;flex-direction:column;min-height:0;">
+          <div style="padding:10px 22px 12px;flex:none;"><div style="font:700 30px/0.95 'Space Grotesk';letter-spacing:-.03em;">CHOLLAZOS</div><div style="font:500 11px 'JetBrains Mono',monospace;color:var(--mid);margin-top:8px;">4 chollazos hoy · −30% o más · precio mínimo</div></div>
+          <div class="fs" style="padding:4px 22px 0;flex:1;overflow-y:auto;">
+            <sc-for list="{{ chollos }}" as="d" hint-placeholder-count="4"><div onClick="{{ d.open }}" style="border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:11px;cursor:pointer;"><div style="display:flex;justify-content:space-between;align-items:center;"><span style="font:600 9px 'JetBrains Mono',monospace;letter-spacing:.14em;background:var(--ac);color:#f7f3ec;padding:4px 7px;border-radius:4px;">★ {{ d.score }}</span><span style="font:500 10px 'JetBrains Mono',monospace;color:var(--mid);">{{ d.ends }}</span></div><div style="display:flex;align-items:flex-end;justify-content:space-between;margin-top:12px;"><div><div style="font:600 14px 'Space Grotesk';">{{ d.store }}</div><div style="font:400 12px/1.3 'Archivo';color:var(--mid);margin-top:4px;">{{ d.head }}</div></div><div style="font:700 42px/0.8 'Space Grotesk';letter-spacing:-.03em;">−{{ d.off }}%</div></div></div></sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- ===== DETALLE ===== -->
+      <sc-if value="{{ isDetalle }}" hint-placeholder-val="{{ false }}">
+        <div style="flex:1;display:flex;flex-direction:column;min-height:0;">
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 22px;flex:none;"><span onClick="{{ goBack }}" style="font:400 26px/1 'Space Grotesk';cursor:pointer;">‹</span><span style="font:600 10px 'JetBrains Mono',monospace;letter-spacing:.14em;color:var(--mid);">CHOLLAZO</span><span onClick="{{ openShare }}" style="font:600 12px 'Space Grotesk';cursor:pointer;">Compartir</span></div>
+          <div class="fs" style="flex:1;overflow-y:auto;padding:8px 22px 0;">
+            <div style="font:600 11px 'JetBrains Mono',monospace;letter-spacing:.12em;color:var(--mid);">{{ deal.store }} · {{ deal.cat }}</div>
+            <div style="font:700 88px/0.8 'Space Grotesk';letter-spacing:-.05em;margin:16px 0 8px;">−{{ deal.off }}%</div>
+            <div style="font:400 17px/1.3 'Archivo';color:var(--mid);">{{ deal.head }}</div>
+            <sc-if value="{{ deal.hasPrice }}" hint-placeholder-val="{{ true }}"><div style="margin:22px 0 0;display:flex;align-items:baseline;gap:14px;"><span style="font:400 17px/1 'Archivo';color:var(--mid);text-decoration:line-through;">{{ deal.from }}</span><span style="font:700 30px/1 'Space Grotesk';">{{ deal.now }}</span><span style="font:600 9px/1.3 'JetBrains Mono',monospace;letter-spacing:.06em;padding:6px 9px;border:1px solid var(--line);border-radius:6px;margin-left:auto;">MÍNIMO<br>HISTÓRICO</span></div></sc-if>
+            <sc-if value="{{ deal.hasPrice }}" hint-placeholder-val="{{ true }}"><div style="margin:18px 0 0;border:1px solid var(--line);border-radius:12px;padding:14px;"><div style="font:600 9px 'JetBrains Mono',monospace;letter-spacing:.16em;color:var(--mid);margin-bottom:11px;">HISTORIAL DE PRECIO</div><div style="display:flex;justify-content:space-between;font:500 12px 'JetBrains Mono',monospace;color:var(--mid);padding:3px 0;"><span>PRECIO HABITUAL</span><span>{{ deal.usual }}</span></div><div style="display:flex;justify-content:space-between;font:500 12px 'JetBrains Mono',monospace;color:var(--mid);padding:3px 0;"><span>MÍNIMO HISTÓRICO</span><span>{{ deal.histMin }}</span></div><div style="display:flex;justify-content:space-between;font:700 13px 'JetBrains Mono',monospace;padding:7px 0 0;border-top:1px solid var(--line);margin-top:8px;"><span>AHORA</span><span>{{ deal.now }}&nbsp;&nbsp;{{ deal.nearArrow }}</span></div><div style="font:600 10px 'JetBrains Mono',monospace;letter-spacing:.05em;margin-top:9px;opacity:{{ deal.nearOpacity }};">{{ deal.nearLabel }}</div></div></sc-if>
+            <div style="margin:26px 0 0;"><div style="display:flex;justify-content:space-between;font:600 11px/1.3 'Space Grotesk';"><div><div style="color:var(--mid);font:500 10px 'JetBrains Mono',monospace;letter-spacing:.1em;">EMPIEZA</div><div style="margin-top:5px;">{{ deal.start }}</div></div><div style="text-align:right;"><div style="color:var(--mid);font:500 10px 'JetBrains Mono',monospace;letter-spacing:.1em;">ACABA</div><div style="margin-top:5px;">{{ deal.end }}</div></div></div><div style="position:relative;height:4px;background:var(--line);margin:16px 0;border-radius:2px;"><div style="position:absolute;left:0;top:0;height:100%;width:{{ deal.progress }}%;background:var(--ac);border-radius:2px;"></div><div style="position:absolute;left:{{ deal.progress }}%;top:50%;transform:translate(-50%,-50%);width:14px;height:14px;border-radius:50%;background:var(--ac);border:3px solid #f4efe6;"></div></div><div style="font:600 13px/1.2 'Space Grotesk';">{{ deal.ends }}</div></div>
+          </div>
+          <div style="padding:14px 22px 26px;flex:none;"><div style="display:flex;gap:10px;"><button onClick="{{ notifyAlert }}" style="flex:1;padding:18px;background:var(--ac);color:#f7f3ec;border:none;border-radius:14px;font:700 15px 'Space Grotesk';cursor:pointer;">AVISARME EN EL MÓVIL</button><button onClick="{{ openShare }}" title="Compartir" style="width:58px;flex:none;background:transparent;color:var(--ac);border:1px solid var(--line);border-radius:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><line x1="8.2" y1="10.8" x2="15.8" y2="6.2"/><line x1="8.2" y1="13.2" x2="15.8" y2="17.8"/></svg></button></div><div style="display:flex;justify-content:space-between;align-items:center;padding:14px 0 0;font:500 14px 'Archivo';"><span style="color:var(--mid);">Notificación push activada</span><div style="width:38px;height:22px;border-radius:12px;background:var(--ac);position:relative;"><div style="position:absolute;top:2px;right:2px;width:18px;height:18px;border-radius:50%;background:#f7f3ec;"></div></div></div></div>
+        </div>
+      </sc-if>
+
+      <!-- ===== TIENDAS ===== -->
+      <sc-if value="{{ isTiendas }}" hint-placeholder-val="{{ false }}">
+        <div style="flex:1;display:flex;flex-direction:column;min-height:0;">
+          <div style="padding:10px 22px 10px;flex:none;"><div style="font:700 30px/0.95 'Space Grotesk';letter-spacing:-.03em;">TIENDAS</div><div style="font:500 11px 'JetBrains Mono',monospace;color:var(--mid);margin-top:8px;">Toca + para seguir y recibir sus avisos</div><div style="display:flex;margin-top:14px;border:1px solid var(--line);border-radius:11px;overflow:hidden;width:max-content;"><span style="font:700 11px 'Space Grotesk';letter-spacing:.04em;padding:9px 18px;background:var(--ac);color:#f7f3ec;">LISTA</span><span onClick="{{ goMapa }}" style="font:700 11px 'Space Grotesk';letter-spacing:.04em;padding:9px 18px;cursor:pointer;">MAPA</span></div></div>
+          <div class="fs" style="padding:2px 22px 0;flex:1;overflow-y:auto;">
+            <sc-for list="{{ stores }}" as="s" hint-placeholder-count="8"><div style="display:flex;align-items:center;gap:12px;padding:13px 0;border-top:1px solid var(--line);"><div style="width:36px;height:36px;border-radius:9px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font:700 13px 'Space Grotesk';">{{ s.initial }}</div><div style="flex:1;min-width:0;"><div style="font:600 14px 'Space Grotesk';">{{ s.name }}</div><div style="font:400 11px/1.3 'Archivo';color:var(--mid);margin-top:4px;">{{ s.cat }} · {{ s.info }}</div></div><div style="font:700 16px 'Space Grotesk';min-width:42px;text-align:right;">{{ s.off }}</div><sc-if value="{{ s.following }}" hint-placeholder-val="{{ true }}"><div onClick="{{ s.toggle }}" style="font:600 10px 'JetBrains Mono',monospace;letter-spacing:.08em;padding:6px 9px;background:var(--ac);color:#f7f3ec;border-radius:7px;cursor:pointer;">✓</div></sc-if><sc-if value="{{ s.notFollowing }}" hint-placeholder-val="{{ false }}"><div onClick="{{ s.toggle }}" style="font:600 13px 'JetBrains Mono',monospace;padding:5px 10px;border:1px solid var(--line);border-radius:7px;cursor:pointer;">+</div></sc-if></div></sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- ===== BUSCADOR ===== -->
+      <sc-if value="{{ isBuscador }}" hint-placeholder-val="{{ false }}">
+        <div style="flex:1;display:flex;flex-direction:column;min-height:0;">
+          <div style="display:flex;align-items:center;gap:10px;padding:8px 22px 4px;flex:none;"><span onClick="{{ goBack }}" style="font:400 24px/1 'Space Grotesk';cursor:pointer;">‹</span><div style="flex:1;display:flex;align-items:center;gap:10px;background:#faf7f1;border:1px solid var(--line);border-radius:12px;padding:12px 14px;"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" style="opacity:.65;"><circle cx="8" cy="8" r="5.5"/><line x1="12.2" y1="12.2" x2="16" y2="16"/></svg><span style="font:400 15px 'Archivo';color:var(--mid);">zapatillas running</span></div></div>
+          <div style="display:flex;flex-wrap:wrap;gap:7px;padding:14px 22px 6px;flex:none;"><span style="font:600 11px 'Space Grotesk';padding:7px 12px;background:var(--ac);color:#f7f3ec;border-radius:8px;">−40% o más</span><span style="font:500 11px 'Space Grotesk';padding:7px 12px;border:1px solid var(--line);border-radius:8px;">Solo chollazos</span><span style="font:500 11px 'Space Grotesk';padding:7px 12px;border:1px solid var(--line);border-radius:8px;">Calzado</span><span style="font:500 11px 'Space Grotesk';padding:7px 12px;border:1px solid var(--line);border-radius:8px;">Deporte</span></div>
+          <div style="padding:6px 22px 0;font:600 10px 'JetBrains Mono',monospace;letter-spacing:.14em;color:var(--mid);flex:none;">3 RESULTADOS</div>
+          <div class="fs" style="padding:6px 22px 0;flex:1;overflow-y:auto;">
+            <sc-for list="{{ results }}" as="d" hint-placeholder-count="3"><div onClick="{{ d.open }}" style="display:flex;align-items:center;gap:14px;padding:14px 0;border-top:1px solid var(--line);cursor:pointer;"><div style="width:46px;height:46px;border-radius:10px;background:var(--soft);border:1px solid var(--line);"></div><div style="flex:1;min-width:0;"><div style="font:600 14px 'Space Grotesk';">{{ d.store }}</div><div style="font:400 11px/1.3 'Archivo';color:var(--mid);margin-top:4px;">{{ d.head }} · {{ d.now }}</div></div><div style="font:700 26px/0.8 'Space Grotesk';letter-spacing:-.03em;">−{{ d.off }}%</div></div></sc-for>
+          </div>
+          <div style="padding:12px 22px 26px;flex:none;"><button onClick="{{ goAvisos }}" style="width:100%;padding:15px;background:transparent;color:var(--ac);border:1px solid var(--line);border-radius:13px;font:700 13px 'Space Grotesk';letter-spacing:.02em;cursor:pointer;">CREAR AVISO PARA ESTA BÚSQUEDA</button></div>
+        </div>
+      </sc-if>
+
+      <!-- ===== AVISOS ===== -->
+      <sc-if value="{{ isAvisos }}" hint-placeholder-val="{{ false }}">
+        <div style="flex:1;display:flex;flex-direction:column;min-height:0;">
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 22px 12px;flex:none;"><div style="font:700 30px/0.95 'Space Grotesk';letter-spacing:-.03em;">AVISOS</div></div>
+          <div class="fs" style="padding:2px 22px 0;flex:1;overflow-y:auto;">
+            <sc-for list="{{ alerts }}" as="a" hint-placeholder-count="5"><div style="display:flex;gap:13px;padding:15px 0;border-top:1px solid var(--line);"><div style="margin-top:3px;"><sc-if value="{{ a.isChollo }}" hint-placeholder-val="{{ true }}"><span style="font:600 9px 'JetBrains Mono',monospace;letter-spacing:.12em;background:var(--ac);color:#f7f3ec;padding:4px 7px;border-radius:4px;white-space:nowrap;">{{ a.tag }}</span></sc-if><sc-if value="{{ a.normal }}" hint-placeholder-val="{{ false }}"><span style="font:600 9px 'JetBrains Mono',monospace;letter-spacing:.12em;border:1px solid var(--line);padding:4px 7px;border-radius:4px;white-space:nowrap;">{{ a.tag }}</span></sc-if></div><div style="flex:1;min-width:0;"><div style="display:flex;justify-content:space-between;align-items:baseline;"><span style="font:600 14px 'Space Grotesk';">{{ a.store }}</span><span style="font:500 10px 'JetBrains Mono',monospace;color:var(--mid);">{{ a.time }}</span></div><div style="font:400 13px/1.4 'Archivo';color:var(--mid);margin-top:5px;">{{ a.text }}</div></div></div></sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- ===== AJUSTES ===== -->
+      <sc-if value="{{ isAjustes }}" hint-placeholder-val="{{ false }}">
+        <div style="flex:1;display:flex;flex-direction:column;min-height:0;">
+          <div style="display:flex;align-items:center;gap:12px;padding:8px 22px 10px;flex:none;"><span onClick="{{ goBack }}" style="font:400 24px/1 'Space Grotesk';cursor:pointer;">‹</span><div style="font:700 24px/0.95 'Space Grotesk';letter-spacing:-.02em;">Ajustes de avisos</div></div>
+          <div class="fs" style="padding:0 22px 22px;flex:1;overflow-y:auto;">
+            <div style="font:600 10px 'JetBrains Mono',monospace;letter-spacing:.14em;color:var(--mid);padding:12px 0 4px;">COLOR DE LA APP</div>
+            <div style="font:400 12px/1.4 'Archivo';color:var(--mid);margin-bottom:14px;">El fondo es siempre blanco roto. Elige tu color de acento — ahora: <strong style="color:var(--ac);">{{ accentName }}</strong>.</div>
+            <div style="display:flex;flex-wrap:wrap;gap:16px 14px;padding-bottom:6px;">
+              <sc-for list="{{ accentOptions }}" as="o" hint-placeholder-count="6"><div onClick="{{ o.set }}" style="display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;width:56px;"><div style="width:48px;height:48px;border-radius:50%;background:{{ o.hex }};box-shadow:{{ o.ring }};"></div><span style="font:600 10px 'Space Grotesk';color:var(--mid);">{{ o.name }}</span></div></sc-for>
+            </div>
+            <div style="font:600 10px 'JetBrains Mono',monospace;letter-spacing:.14em;color:var(--mid);padding:20px 0 4px;">CANALES</div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-top:1px solid var(--line);"><div><div style="font:600 14px 'Space Grotesk';">Notificación push</div><div style="font:400 11px 'Archivo';color:var(--mid);margin-top:3px;">En este móvil</div></div><div style="width:42px;height:24px;border-radius:13px;background:var(--ac);position:relative;"><div style="position:absolute;top:2px;right:2px;width:20px;height:20px;border-radius:50%;background:#f7f3ec;"></div></div></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-top:1px solid var(--line);opacity:.5;"><div><div style="font:600 14px 'Space Grotesk';">WhatsApp</div><div style="font:400 11px 'Archivo';margin-top:3px;">Próximamente</div></div><div style="width:42px;height:24px;border-radius:13px;background:var(--line);position:relative;"><div style="position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#fff;"></div></div></div>
+            <div style="font:600 10px 'JetBrains Mono',monospace;letter-spacing:.14em;color:var(--mid);padding:20px 0 4px;">CUÁNDO AVISARME</div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-top:1px solid var(--line);"><span style="font:600 14px 'Space Grotesk';">Cuando empieza una rebaja</span><div style="width:42px;height:24px;border-radius:13px;background:var(--ac);position:relative;"><div style="position:absolute;top:2px;right:2px;width:20px;height:20px;border-radius:50%;background:#f7f3ec;"></div></div></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-top:1px solid var(--line);"><span style="font:600 14px 'Space Grotesk';">Antes de que acabe</span><div style="width:42px;height:24px;border-radius:13px;background:var(--ac);position:relative;"><div style="position:absolute;top:2px;right:2px;width:20px;height:20px;border-radius:50%;background:#f7f3ec;"></div></div></div>
+            <div style="font:600 10px 'JetBrains Mono',monospace;letter-spacing:.14em;color:var(--mid);padding:20px 0 4px;">UMBRAL DE CHOLLO</div>
+            <div style="padding:6px 0 14px;"><div style="display:flex;justify-content:space-between;font:600 13px 'Space Grotesk';"><span>Avisar solo a partir de</span><span>−30%</span></div><div style="position:relative;height:4px;background:var(--line);border-radius:2px;margin-top:12px;"><div style="position:absolute;left:0;height:100%;width:40%;background:var(--ac);border-radius:2px;"></div><div style="position:absolute;left:40%;top:50%;transform:translate(-50%,-50%);width:18px;height:18px;border-radius:50%;background:var(--ac);"></div></div></div>
+            <div style="margin-top:34px;padding-top:22px;border-top:1px solid var(--line);">
+              <button onClick="{{ goLogin }}" style="width:100%;padding:15px;background:transparent;border:1px solid rgba(140,40,40,.4);border-radius:12px;color:#8c2828;font:600 12px 'JetBrains Mono',monospace;letter-spacing:.1em;cursor:pointer;">CERRAR SESIÓN</button>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- ===== EL FRANCOTIRADOR ===== -->
+      <sc-if value="{{ isFrancotirador }}" hint-placeholder-val="{{ false }}">
+        <div style="flex:1;display:flex;flex-direction:column;min-height:0;">
+          <div style="display:flex;align-items:center;gap:12px;padding:8px 22px 6px;flex:none;"><span onClick="{{ goBack }}" style="font:400 24px/1 'Space Grotesk';cursor:pointer;">‹</span><div style="font:700 24px/0.95 'Space Grotesk';letter-spacing:-.02em;">El Francotirador</div></div>
+          <div class="fs" style="padding:6px 22px 0;flex:1;overflow-y:auto;">
+            <div style="font:400 13px/1.45 'Archivo';color:var(--mid);">Rastrea un <strong style="color:var(--ac);">producto concreto</strong>, no toda la marca. Pega el enlace y te avisamos cuando baje del precio que quieras.</div>
+            <div style="font:600 10px 'JetBrains Mono',monospace;letter-spacing:.14em;color:var(--mid);padding:20px 0 8px;">URL DEL PRODUCTO</div>
+            <div style="display:flex;align-items:center;gap:10px;background:#faf7f1;border:1px solid var(--line);border-radius:12px;padding:13px 14px;">
+              <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" style="opacity:.6;flex:none;"><path d="M8 12a3 3 0 004.2 0l3-3a3 3 0 10-4.2-4.2L9.6 6"/><path d="M12 8a3 3 0 00-4.2 0l-3 3A3 3 0 109 15.2L10.4 14"/></svg>
+              <span style="font:400 13px 'JetBrains Mono',monospace;color:var(--ac);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">picsil.com/calleras-condor-2</span>
+            </div>
+            <div style="display:flex;gap:14px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:14px;">
+              <div style="width:62px;height:62px;border-radius:12px;background:var(--soft);border:1px solid var(--line);flex:none;"></div>
+              <div style="flex:1;min-width:0;">
+                <div style="font:600 9px 'JetBrains Mono',monospace;letter-spacing:.14em;color:var(--mid);">PICSIL · CROSSFIT</div>
+                <div style="font:600 16px 'Space Grotesk';margin-top:5px;">Calleras Condor 2.0</div>
+                <div style="font:700 18px 'Space Grotesk';margin-top:5px;">39,90 €</div>
+              </div>
+            </div>
+            <div style="font:600 10px 'JetBrains Mono',monospace;letter-spacing:.14em;color:var(--mid);padding:22px 0 10px;">AVISARME CUANDO BAJE DE</div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;">
+              <button onClick="{{ sniperDec }}" style="width:48px;height:48px;border-radius:14px;border:1px solid var(--line);background:transparent;color:var(--ac);font:400 26px 'Space Grotesk';cursor:pointer;flex:none;">−</button>
+              <div style="font:700 44px/1 'Space Grotesk';letter-spacing:-.03em;">{{ sniper }} €</div>
+              <button onClick="{{ sniperInc }}" style="width:48px;height:48px;border-radius:14px;border:1px solid var(--line);background:transparent;color:var(--ac);font:400 26px 'Space Grotesk';cursor:pointer;flex:none;">+</button>
+            </div>
+            <div style="position:relative;height:4px;background:var(--line);border-radius:2px;margin:18px 0 6px;"><div style="position:absolute;left:0;height:100%;width:{{ sniperPct }}%;background:var(--ac);border-radius:2px;"></div><div style="position:absolute;left:{{ sniperPct }}%;top:50%;transform:translate(-50%,-50%);width:16px;height:16px;border-radius:50%;background:var(--ac);"></div></div>
+            <div style="display:flex;justify-content:space-between;font:500 10px 'JetBrains Mono',monospace;color:var(--mid);"><span>10 €</span><span>80 €</span></div>
+          </div>
+          <div style="padding:12px 22px 26px;flex:none;"><button onClick="{{ saveSniper }}" style="width:100%;padding:18px;background:var(--ac);color:#f7f3ec;border:none;border-radius:14px;font:700 15px 'Space Grotesk';cursor:pointer;">GUARDAR RASTREO</button></div>
+        </div>
+      </sc-if>
+
+      <!-- ===== MAPA DE CHOLLOS LOCALES ===== -->
+      <sc-if value="{{ isMapa }}" hint-placeholder-val="{{ false }}">
+        <div style="flex:1;display:flex;flex-direction:column;min-height:0;">
+          <div style="padding:10px 22px 12px;flex:none;">
+            <div style="font:700 30px/0.95 'Space Grotesk';letter-spacing:-.03em;">CERCA DE TI</div>
+            <div style="font:500 11px 'JetBrains Mono',monospace;color:var(--mid);margin-top:8px;">Bilbao · 4 tiendas con rebajas activas</div>
+            <div style="display:flex;margin-top:14px;border:1px solid var(--line);border-radius:11px;overflow:hidden;width:max-content;"><span onClick="{{ goTiendas }}" style="font:700 11px 'Space Grotesk';letter-spacing:.04em;padding:9px 18px;cursor:pointer;">LISTA</span><span style="font:700 11px 'Space Grotesk';letter-spacing:.04em;padding:9px 18px;background:var(--ac);color:#f7f3ec;">MAPA</span></div>
+          </div>
+          <div onClick="{{ closeMapSheet }}" style="position:relative;flex:1;overflow:hidden;margin:0 14px 14px;border-radius:20px;border:1px solid var(--line);background:#e8e3da;background-image:repeating-linear-gradient(0deg,transparent 0 41px,rgba(20,19,15,.055) 41px 42px),repeating-linear-gradient(90deg,transparent 0 49px,rgba(20,19,15,.055) 49px 50px);">
+            <div style="position:absolute;top:-12%;left:-30%;width:160%;height:90px;background:rgba(72,98,112,.16);transform:rotate(-26deg);border-radius:40px;"></div>
+            <div style="position:absolute;top:36%;left:-30%;width:160%;height:50px;background:rgba(72,98,112,.12);transform:rotate(-26deg);border-radius:30px;"></div>
+            <div style="position:absolute;top:9%;left:6%;width:92px;height:68px;background:rgba(108,124,82,.20);border-radius:18px 30px 22px 26px;"></div>
+            <div style="position:absolute;bottom:13%;right:9%;width:54px;height:54px;background:rgba(20,19,15,.05);border-radius:50%;"></div>
+            <sc-for list="{{ mapStores }}" as="p" hint-placeholder-count="4">
+              <div onClick="{{ p.select }}" style="position:absolute;top:{{ p.top }};left:{{ p.left }};transform:translate(-50%,-100%);cursor:pointer;z-index:3;">
+                <sc-if value="{{ p.selected }}" hint-placeholder-val="{{ false }}"><div style="font:700 12px 'Space Grotesk';letter-spacing:.04em;background:var(--ac);color:#f7f3ec;padding:8px 12px;border-radius:9px;box-shadow:0 6px 16px rgba(0,0,0,.25);white-space:nowrap;">{{ p.name }} {{ p.off }}</div></sc-if>
+                <sc-if value="{{ p.notSelected }}" hint-placeholder-val="{{ true }}"><div style="width:34px;height:34px;border-radius:50%;background:var(--ac);color:#f7f3ec;display:flex;align-items:center;justify-content:center;font:700 14px 'Space Grotesk';box-shadow:0 4px 10px rgba(0,0,0,.22),0 0 0 3px #e8e3da;">{{ p.initial }}</div></sc-if>
+              </div>
+            </sc-for>
+            <div style="position:absolute;top:50%;left:49%;transform:translate(-50%,-50%);width:14px;height:14px;border-radius:50%;background:#3a6df0;box-shadow:0 0 0 6px rgba(58,109,240,.18),0 0 0 2px #fff;z-index:2;"></div>
+            <sc-if value="{{ mapSelOpen }}" hint-placeholder-val="{{ false }}">
+              <div onClick="{{ stopShare }}" style="position:absolute;left:0;right:0;bottom:0;background:#f4efe6;border-radius:20px 20px 19px 19px;padding:16px 18px 18px;box-shadow:0 -12px 30px rgba(0,0,0,.16);border-top:1px solid var(--line);z-index:5;">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;"><div style="font:700 20px 'Space Grotesk';letter-spacing:-.02em;">{{ mapSel.name }} · Tienda física</div><span onClick="{{ closeMapSheet }}" style="font:400 19px 'Space Grotesk';cursor:pointer;color:var(--mid);">✕</span></div>
+                <div style="display:flex;align-items:center;gap:8px;margin-top:10px;"><div style="width:9px;height:9px;border-radius:50%;background:#2f8a4f;"></div><span style="font:600 12px 'Space Grotesk';color:#2f8a4f;letter-spacing:.02em;">Rebajas activas</span><span style="font:700 14px 'Space Grotesk';margin-left:auto;">{{ mapSel.off }}</span></div>
+                <div style="font:400 14px/1.45 'Archivo';color:var(--ac);margin-top:12px;">{{ mapSel.desc }}</div>
+                <div style="font:500 11px 'JetBrains Mono',monospace;color:var(--mid);margin-top:10px;">{{ mapSel.addr }}</div>
+                <button onClick="{{ closeMapSheet }}" style="width:100%;margin-top:16px;padding:15px;background:var(--ac);color:#f7f3ec;border:none;border-radius:12px;font:700 13px 'JetBrains Mono',monospace;letter-spacing:.06em;cursor:pointer;">CÓMO LLEGAR ↗</button>
+              </div>
+            </sc-if>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- ===== TAB BAR ===== -->
+      <sc-if value="{{ showTab }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;justify-content:space-between;padding:13px 20px 24px;border-top:1px solid var(--line);font:600 10px/1 'Space Grotesk';letter-spacing:.02em;flex:none;">
+          <span onClick="{{ goInicio }}" style="cursor:pointer;opacity:{{ opInicio }};">REBAJAS</span>
+          <span onClick="{{ goChollazos }}" style="cursor:pointer;opacity:{{ opChollazos }};">CHOLLAZOS</span>
+          <span onClick="{{ goTiendas }}" style="cursor:pointer;opacity:{{ opTiendas }};">TIENDAS</span>
+          <span onClick="{{ goAvisos }}" style="cursor:pointer;opacity:{{ opAvisos }};">AVISOS</span>
+          <span onClick="{{ goAjustes }}" style="cursor:pointer;opacity:{{ opAjustes }};">AJUSTES</span>
+        </div>
+      </sc-if>
+
+      <!-- ===== MODAL COMPARTIR ===== -->
+      <sc-if value="{{ isSharing }}" hint-placeholder-val="{{ false }}">
+        <div onClick="{{ closeShare }}" style="position:absolute;inset:0;z-index:30;background:rgba(12,10,8,.55);display:flex;flex-direction:column;justify-content:flex-end;">
+          <div onClick="{{ stopShare }}" style="background:#f4efe6;border-radius:26px 26px 0 0;padding:16px 22px 26px;color:var(--ac);">
+            <div style="width:42px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 14px;"></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;"><div style="font:700 19px 'Space Grotesk';letter-spacing:-.02em;">Compartir chollazo</div><span onClick="{{ closeShare }}" style="font:400 20px 'Space Grotesk';cursor:pointer;color:var(--mid);">✕</span></div>
+            <div style="background:var(--ac);color:#f7f3ec;border-radius:20px;padding:18px;position:relative;overflow:hidden;">
+              <div style="position:absolute;right:-22px;bottom:-44px;font:700 160px/0.8 'Space Grotesk';letter-spacing:-.06em;opacity:.12;">%</div>
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;position:relative;">
+                <div style="display:flex;align-items:center;gap:7px;"><div style="width:24px;height:24px;background:#f7f3ec;border-radius:7px;display:flex;align-items:center;justify-content:center;font:700 13px 'Space Grotesk';color:var(--ac);transform:rotate(-7deg);">%</div><span style="font:700 15px 'Space Grotesk';letter-spacing:-.03em;">PILLA</span></div>
+                <div style="width:52px;height:52px;border-radius:12px;background:rgba(247,243,236,.18);border:1px solid rgba(247,243,236,.35);"></div>
+              </div>
+              <div style="font:700 74px/0.82 'Space Grotesk';letter-spacing:-.05em;margin:16px 0 0;position:relative;">−{{ deal.off }}%</div>
+              <div style="display:flex;justify-content:space-between;align-items:flex-end;position:relative;margin-top:8px;"><div><div style="font:600 14px 'Space Grotesk';">{{ deal.store }}</div><div style="font:400 12px 'Archivo';opacity:.8;margin-top:2px;">{{ deal.head }}</div></div><div style="font:500 10px 'JetBrains Mono',monospace;opacity:.7;">pilla.app</div></div>
+            </div>
+            <div style="margin-top:15px;background:#faf7f1;border:1px solid var(--line);border-radius:14px;padding:13px 15px;font:400 14px/1.45 'Archivo';color:var(--ac);">🔥 Mira este chollazo para la clicka — <strong>{{ deal.store }}</strong> a <strong>−{{ deal.off }}%</strong>. ¡Corre que vuela!</div>
+            <div style="display:flex;gap:10px;margin-top:15px;">
+              <button onClick="{{ closeShare }}" style="flex:1;padding:14px 0;border-radius:13px;border:none;background:var(--ac);color:#f7f3ec;font:700 13px 'Space Grotesk';cursor:pointer;">WhatsApp</button>
+              <button onClick="{{ closeShare }}" style="flex:1;padding:14px 0;border-radius:13px;border:1px solid var(--line);background:transparent;color:var(--ac);font:700 13px 'Space Grotesk';cursor:pointer;">Instagram</button>
+              <button onClick="{{ closeShare }}" style="flex:1;padding:14px 0;border-radius:13px;border:1px solid var(--line);background:transparent;color:var(--ac);font:700 13px 'Space Grotesk';cursor:pointer;">Copiar</button>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- ===== TOAST ===== -->
+      <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
+        <div onClick="{{ hideToast }}" style="position:absolute;left:0;right:0;bottom:104px;z-index:40;display:flex;justify-content:center;padding:0 24px;">
+          <div style="background:var(--ac);color:#f7f3ec;border-radius:14px;padding:14px 18px;font:600 13px/1.3 'Space Grotesk';box-shadow:0 12px 34px rgba(0,0,0,.3);display:flex;align-items:center;gap:11px;cursor:pointer;"><span style="width:20px;height:20px;flex:none;border-radius:50%;background:rgba(247,243,236,.2);display:flex;align-items:center;justify-content:center;font:700 12px 'Space Grotesk';">✓</span><span>{{ toast }}</span></div>
+        </div>
+      </sc-if>
+
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:420,&quot;height&quot;:840}}">
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { screen: 'login', accent: '#6a1f2b', deal: null, stack: [], follows: null, sniper: 35, sharing: false, mapStore: null, showPass: false, onbPicks: {}, toast: null };
+  }
+  go(s) { return () => this.setState(st => ({ screen: s, stack: [...st.stack, st.screen] })); }
+  showToast(msg) {
+    this.setState({ toast: msg });
+    clearTimeout(this._toastTimer);
+    this._toastTimer = setTimeout(() => this.setState({ toast: null }), 2600);
+  }
+  renderVals() {
+    const accent = this.state.accent;
+    const rgba = (a) => { const n = parseInt(accent.slice(1), 16); return `rgba(${(n>>16)&255},${(n>>8)&255},${n&255},${a})`; };
+    const open = (d) => () => this.setState(st => ({ screen: 'detalle', deal: d, stack: [...st.stack, st.screen] }));
+    const dealsBase = [
+      {store:'Prozis', cat:'Nutrición', head:'Liquidación de stock', off:60, ends:'Estás aquí — acaba en 1 día', window:'18–24 jun', score:95, from:'39,90 €', now:'15,96 €', start:'18 jun', end:'24 jun', progress:84, hasPrice:true},
+      {store:'Gymshark', cat:'Deporte', head:'Summer Sale', off:50, ends:'Estás aquí — quedan 7 días', window:'20–30 jun', score:92, from:'45,00 €', now:'22,50 €', start:'20 jun', end:'30 jun', progress:30, hasPrice:true},
+      {store:'Nike', cat:'Calzado', head:'Outlet running', off:40, ends:'Estás aquí — quedan 5 días', window:'15–28 jun', score:88, from:'119 €', now:'71 €', start:'15 jun', end:'28 jun', progress:62, hasPrice:true},
+      {store:'Myprotein', cat:'Nutrición', head:'Mega rebajas + código', off:45, ends:'Estás aquí — quedan 7 días', window:'todo junio', score:80, from:'29,99 €', now:'16,49 €', start:'1 jun', end:'30 jun', progress:75, hasPrice:true},
+      {store:'Zara', cat:'Moda', head:'Rebajas de verano', off:50, ends:'Empieza en 3 días', window:'26 jun', score:85, from:null, now:null, start:'26 jun', end:'19 jul', progress:0, hasPrice:false}
+    ];
+    const histData = {
+      'Prozis': {usual:'39,90 €', histMin:'15,96 €', near:true, lbl:'✓ EN SU MÍNIMO HISTÓRICO'},
+      'Gymshark': {usual:'45,00 €', histMin:'21,00 €', near:true, lbl:'A 1,50 € DEL MÍNIMO'},
+      'Nike': {usual:'110 €', histMin:'68 €', near:false, lbl:'POR ENCIMA DEL MÍNIMO (mín. 68 €)'},
+      'Myprotein': {usual:'27,99 €', histMin:'15,49 €', near:true, lbl:'A 1 € DEL MÍNIMO'},
+      'Under Armour': {usual:'115 €', histMin:'66 €', near:false, lbl:'POR ENCIMA DEL MÍNIMO (mín. 66 €)'}
+    };
+    const withHist = (d) => {
+      const h = histData[d.store] || {usual:d.from, histMin:d.now, near:true, lbl:'✓ MUY CERCA DEL MÍNIMO'};
+      const enriched = { ...d, usual:h.usual, histMin:h.histMin,
+        nearArrow: h.near ? '↓' : '·', nearOpacity: h.near ? 1 : 0.5, nearLabel: h.lbl };
+      enriched.open = open(enriched);
+      return enriched;
+    };
+    const deals = dealsBase.map(withHist);
+    const hero = deals[0];
+    const list = deals.slice(1, 4);
+    const chollos = deals.filter(d => d.score >= 80).sort((a,b) => b.score - a.score);
+    const results = [
+      {store:'Nike', head:'Air Zoom Pegasus', off:40, now:'71 €', cat:'Calzado', score:88, ends:'Quedan 5 días', window:'15–28 jun', start:'15 jun', end:'28 jun', progress:62, from:'119 €', hasPrice:true},
+      {store:'Under Armour', head:'HOVR Sonic', off:40, now:'69 €', cat:'Calzado', score:78, ends:'Quedan 9 días', window:'jun', start:'14 jun', end:'2 jul', progress:48, from:'115 €', hasPrice:true},
+      {store:'Gymshark', head:'Speed Trainers', off:50, now:'44 €', cat:'Deporte', score:90, ends:'Quedan 7 días', window:'20–30 jun', start:'20 jun', end:'30 jun', progress:30, from:'88 €', hasPrice:true}
+    ].map(withHist);
+    const storesBase = [
+      {name:'Zara', cat:'Moda', info:'Empieza 26 jun', off:'−50%', follow:true},
+      {name:'Nike', cat:'Calzado', info:'Acaba en 5 días', off:'−40%', follow:true},
+      {name:'Gymshark', cat:'Deporte', info:'Acaba en 7 días', off:'−50%', follow:true},
+      {name:'Prozis', cat:'Nutrición', info:'Acaba mañana', off:'−60%', follow:true},
+      {name:'Bershka', cat:'Moda', info:'Acaba en 12 días', off:'−30%', follow:false},
+      {name:'Pull&Bear', cat:'Moda', info:'Empieza 26 jun', off:'−40%', follow:false},
+      {name:'Sephora', cat:'Belleza', info:'Acaba mañana', off:'−25%', follow:true},
+      {name:'Myprotein', cat:'Nutrición', info:'Todo junio', off:'−45%', follow:false},
+      {name:'Under Armour', cat:'Deporte', info:'Acaba en 9 días', off:'−40%', follow:false},
+      {name:'Stradivarius', cat:'Moda', info:'Sin rebajas activas', off:'—', follow:false}
+    ];
+    const follows = this.state.follows || Object.fromEntries(storesBase.map(s => [s.name, s.follow]));
+    const stores = storesBase.map(s => ({
+      ...s, initial: s.name[0], following: follows[s.name], notFollowing: !follows[s.name],
+      toggle: () => this.setState({ follows: { ...follows, [s.name]: !follows[s.name] } })
+    }));
+    const alerts = [
+      {tag:'CHOLLAZO', store:'Prozis', text:'−60% en suplementos, precio mínimo histórico. Acaba en 1 día.', time:'ahora'},
+      {tag:'EMPIEZA', store:'Zara', text:'Las Rebajas de verano empiezan mañana, 26 jun.', time:'9:02'},
+      {tag:'ACABA', store:'Sephora', text:'Hot Days acaba mañana — última oportunidad −25%.', time:'ayer'},
+      {tag:'BAJADA', store:'Nike', text:'Las Air Zoom que sigues han bajado otro 10% (ahora −40%).', time:'ayer'},
+      {tag:'EMPIEZA', store:'Gymshark', text:'Summer Sale activa: hasta −50% en toda la web.', time:'lun'}
+    ].map(a => ({ ...a, isChollo: a.tag === 'CHOLLAZO', normal: a.tag !== 'CHOLLAZO' }));
+    const palette = [
+      {name:'Granate', hex:'#6a1f2b'}, {name:'Azul', hex:'#23436e'}, {name:'Verde', hex:'#235a3a'},
+      {name:'Morado', hex:'#4a2a6a'}, {name:'Teja', hex:'#9a4521'}, {name:'Grafito', hex:'#2c2c2a'}
+    ];
+    const accentOptions = palette.map(o => ({
+      ...o, sel: o.hex === accent,
+      ring: o.hex === accent ? `0 0 0 3px #f4efe6,0 0 0 5px ${o.hex}` : 'none',
+      set: () => this.setState({ accent: o.hex })
+    }));
+    const accentName = (palette.find(o => o.hex === accent) || {name:'personalizado'}).name;
+    const mapStoresBase = [
+      {name:'Zara', initial:'Z', top:'27%', left:'52%', off:'−50%', desc:'−50% en la colección de verano, válido solo en tienda física.', addr:'Gran Vía 24 · a 450 m'},
+      {name:'Bershka', initial:'B', top:'45%', left:'30%', off:'−30%', desc:'Hasta −30% en prendas seleccionadas de temporada.', addr:'C. Ercilla 18 · a 600 m'},
+      {name:'Nike', initial:'N', top:'59%', left:'69%', off:'−40%', desc:'Outlet en tienda: −40% en calzado y ropa de running.', addr:'Alameda Urquijo 9 · a 800 m'},
+      {name:'Sephora', initial:'S', top:'71%', left:'45%', off:'−25%', desc:'Hot Days: −25% en una selección de marcas premium.', addr:'Gran Vía 30 · a 500 m'}
+    ];
+    const mapSel = this.state.mapStore;
+    const mapStores = mapStoresBase.map(m => ({
+      ...m,
+      selected: !!(mapSel && mapSel.name === m.name),
+      notSelected: !(mapSel && mapSel.name === m.name),
+      select: (e) => { if (e && e.stopPropagation) e.stopPropagation(); this.setState({ mapStore: m }); }
+    }));
+    const onbCatalog = ['Zara','Nike','Gymshark','Prozis','Bershka','Pull&Bear','Sephora','Myprotein','Under Armour','Stradivarius','Adidas','Druni'];
+    const onbPicks = this.state.onbPicks || {};
+    const onbCount = Object.values(onbPicks).filter(Boolean).length;
+    const onbStores = onbCatalog.map(name => {
+      const picked = !!onbPicks[name];
+      return {
+        name, initial: name[0], picked, notPicked: !picked,
+        bg: picked ? accent : 'transparent',
+        fg: picked ? '#f7f3ec' : accent,
+        chipBg: picked ? 'rgba(247,243,236,.16)' : 'transparent',
+        chipFg: picked ? '#f7f3ec' : accent,
+        chipBorder: picked ? 'rgba(247,243,236,.4)' : rgba(0.22),
+        toggle: () => this.setState(st => ({ onbPicks: { ...st.onbPicks, [name]: !st.onbPicks[name] } }))
+      };
+    });
+    const s = this.state.screen;
+    const deal = this.state.deal || hero;
+    return {
+      accent, accentLine: rgba(0.22), accentMid: rgba(0.58), accentSoft: rgba(0.08), accentName,
+      deals, hero, list, chollos, results, stores, alerts, accentOptions, deal,
+      goLogin: this.go('login'), goInicio: this.go('inicio'), goChollazos: this.go('chollazos'),
+      goTiendas: this.go('tiendas'), goAvisos: this.go('avisos'), goAjustes: this.go('ajustes'),
+      goBuscador: this.go('buscador'), goFrancotirador: this.go('francotirador'), goMapa: this.go('mapa'), goRegistro: this.go('registro'), goOnboarding: this.go('onboarding'),
+      isOnboarding: s==='onboarding', onbStores, onbCount, onbReady: onbCount>0,
+      onbCountLabel: onbCount===0 ? 'Elige al menos una' : (onbCount+' seleccionada'+(onbCount===1?'':'s')),
+      onbBtnOpacity: onbCount===0 ? 0.5 : 1,
+      isRegistro: s==='registro', showPass: this.state.showPass, hidePass: !this.state.showPass,
+      passText: this.state.showPass ? 'verano2026' : '••••••••••',
+      togglePass: () => this.setState(st => ({ showPass: !st.showPass })),
+      mapStores, mapSel, mapSelOpen: !!mapSel, isMapa: s==='mapa',
+      closeMapSheet: () => this.setState({ mapStore: null }),
+      goBack: () => this.setState(st => { const stk = [...st.stack]; const prev = stk.pop(); return { screen: prev || 'inicio', stack: stk }; }),
+      toast: this.state.toast,
+      hideToast: () => { clearTimeout(this._toastTimer); this.setState({ toast: null }); },
+      notifyAlert: () => this.showToast('Alerta configurada correctamente'),
+      saveSniper: () => this.showToast('Rastreo guardado · te avisaremos cuando baje de precio'),
+      openShare: () => this.setState({ sharing: true }),
+      closeShare: () => this.setState({ sharing: false }),
+      stopShare: (e) => { if (e && e.stopPropagation) e.stopPropagation(); },
+      isFrancotirador: s==='francotirador', isSharing: this.state.sharing,
+      sniper: this.state.sniper,
+      sniperPct: Math.max(0, Math.min(100, Math.round((this.state.sniper-10)/70*100))),
+      sniperDec: () => this.setState(st => ({ sniper: Math.max(10, st.sniper-1) })),
+      sniperInc: () => this.setState(st => ({ sniper: Math.min(80, st.sniper+1) })),
+      isLogin: s==='login', isInicio: s==='inicio', isChollazos: s==='chollazos', isDetalle: s==='detalle',
+      isTiendas: s==='tiendas', isBuscador: s==='buscador', isAvisos: s==='avisos', isAjustes: s==='ajustes',
+      showTab: ['inicio','chollazos','tiendas','avisos','mapa','ajustes'].includes(s),
+      opInicio: s==='inicio'?1:0.4, opChollazos: s==='chollazos'?1:0.4,
+      opTiendas: (s==='tiendas'||s==='mapa')?1:0.4, opAvisos: s==='avisos'?1:0.4,
+      opAjustes: s==='ajustes'?1:0.4
+    };
+  }
+}
+</script>
+</body>
+</html>
