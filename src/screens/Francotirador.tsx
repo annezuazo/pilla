@@ -29,7 +29,7 @@ function parseProduct(raw: string) {
 const euro = (n: number) => n.toLocaleString("es-ES", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }) + " €";
 
 export function Francotirador() {
-  const { theme: t, trackers, setTrackers, showToast, go } = usePilla();
+  const { theme: t, trackers, addTracker, showToast, go } = usePilla();
   const [url, setUrl] = useState("");
   const product = url.trim() ? parseProduct(url) : null;
   const max = product ? Math.floor(product.price) : 80;
@@ -45,7 +45,7 @@ export function Francotirador() {
 
   const save = () => {
     if (!product) return;
-    setTrackers(p => [{ url: product.url, name: product.name, price: product.price, target }, ...p.filter(x => x.url !== product.url)]);
+    addTracker({ url: product.url, name: product.name, price: product.price, target });
     showToast("Rastreo guardado · te avisaremos cuando baje de precio");
     setUrl("");
   };

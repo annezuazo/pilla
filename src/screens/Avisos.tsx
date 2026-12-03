@@ -4,7 +4,7 @@ import { S, btn, screenCol } from "../theme";
 import { EmptyState, Label, RadarIcon, Row, Title } from "../components/ui";
 
 export function Avisos() {
-  const { theme: t, follows, trackers, setTrackers, savedSearches, setSavedSearches, tab, go, setQuery } = usePilla();
+  const { theme: t, follows, trackers, removeTracker, savedSearches, removeSearch, tab, go, setQuery } = usePilla();
   const alerts = ALERTS.filter(a => follows[a.store]);
   const empty = alerts.length === 0 && trackers.length === 0 && savedSearches.length === 0;
 
@@ -35,7 +35,7 @@ export function Avisos() {
                     <div style={{ font: `600 14px ${S.grotesk}` }}>{tr.name}</div>
                     <div style={{ font: `400 12px/1.4 ${S.font}`, color: t.mid, marginTop: 3 }}>Te avisamos si baja de {tr.target} € (ahora {tr.price} €)</div>
                   </div>
-                  <button className="tap" aria-label={`Quitar rastreo ${tr.name}`} onClick={() => setTrackers(p => p.filter(x => x.url !== tr.url))} style={remove}>✕</button>
+                  <button className="tap" aria-label={`Quitar rastreo ${tr.name}`} onClick={() => removeTracker(tr.url)} style={remove}>✕</button>
                 </Row>
               ))}
             </>
@@ -47,7 +47,7 @@ export function Avisos() {
                 <Row key={q} style={{ gap: 12 }}>
                   {tag("BÚSQUEDA", false)}
                   <button className="tap" onClick={() => { setQuery(q); go("buscador"); }} style={{ flex: 1, minWidth: 0, font: `600 14px ${S.grotesk}` }}>“{q}”</button>
-                  <button className="tap" aria-label={`Quitar búsqueda ${q}`} onClick={() => setSavedSearches(p => p.filter(x => x !== q))} style={remove}>✕</button>
+                  <button className="tap" aria-label={`Quitar búsqueda ${q}`} onClick={() => removeSearch(q)} style={remove}>✕</button>
                 </Row>
               ))}
             </>

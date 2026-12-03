@@ -2,7 +2,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { usePilla } from "../store";
 import { S, label, rgba } from "../theme";
 
-export function Logo({ size, ring = 0 }: { size: number; ring?: number }) {
+export function Logo({ size }: { size: number }) {
   const { theme: t } = usePilla();
   return (
     <div
@@ -13,7 +13,7 @@ export function Logo({ size, ring = 0 }: { size: number; ring?: number }) {
         display: "flex", alignItems: "center", justifyContent: "center",
         font: `700 ${Math.round(size * 0.57)}px ${S.grotesk}`, color: S.paper,
         transform: "rotate(-7deg)",
-        boxShadow: ring ? `0 0 0 ${ring}px ${S.bg},0 0 0 ${ring + Math.max(1, ring / 2.6)}px ${t.line}` : undefined,
+        transition: "background .2s",
       }}
     >%</div>
   );

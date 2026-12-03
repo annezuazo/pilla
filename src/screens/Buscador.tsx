@@ -24,7 +24,7 @@ function search(pool: Deal[], query: string, filters: string[]) {
 }
 
 export function Buscador() {
-  const { theme: t, openDeal, query, setQuery, filters, setFilters, savedSearches, setSavedSearches, showToast } = usePilla();
+  const { theme: t, openDeal, query, setQuery, filters, setFilters, addSearch, showToast } = usePilla();
   const [loading, setLoading] = useState(false);
   const results = useMemo(() => search(SEARCH_POOL, query, filters), [query, filters]);
 
@@ -40,7 +40,7 @@ export function Buscador() {
   const saveSearch = () => {
     const q = query.trim();
     if (!q) return showToast("Escribe algo para guardar la búsqueda");
-    if (!savedSearches.includes(q)) setSavedSearches(p => [q, ...p].slice(0, 10));
+    addSearch(q);
     showToast("Búsqueda guardada. Te avisaremos de nuevos chollos");
   };
 

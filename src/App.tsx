@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { PillaProvider } from "./store";
+import { PillaProvider, usePilla } from "./store";
 import { PillaApp } from "./PillaApp";
 
 // En móvil (o instalada) la app ocupa toda la pantalla.
@@ -16,6 +16,20 @@ function useIsPhone() {
   return phone;
 }
 
+function Splash() {
+  return (
+    <div style={{ height: "100%", display: "flex", alignItems: "center", justifyContent: "center", background: "#f4efe6" }}>
+      <div style={{ width: 72, height: 72, borderRadius: 21, background: "#6a1f2b", transform: "rotate(-7deg)", display: "flex", alignItems: "center", justifyContent: "center", color: "#f7f3ec", font: "700 40px 'Space Grotesk', system-ui" }}>%</div>
+    </div>
+  );
+}
+
+/** Espera a saber si hay sesión antes de pintar la app (evita ver el login un instante) */
+function Gate({ framed }: { framed: boolean }) {
+  const { authReady } = usePilla();
+  return authReady ? <PillaApp framed={framed} /> : <Splash />;
+}
+
 export default function App() {
   const phone = useIsPhone();
 
@@ -23,7 +37,7 @@ export default function App() {
     return (
       <PillaProvider>
         <div style={{ height: "100dvh" }}>
-          <PillaApp framed={false} />
+          <Gate framed={false} />
         </div>
       </PillaProvider>
     );
@@ -40,7 +54,7 @@ export default function App() {
         </div>
         <div style={{ width: 362, height: 744, background: "#0c0c0b", borderRadius: 50, padding: 10, boxShadow: "0 26px 70px rgba(0,0,0,.28)", flexShrink: 0 }}>
           <div style={{ width: "100%", height: "100%", borderRadius: 40, overflow: "hidden", position: "relative" }}>
-            <PillaApp framed />
+            <Gate framed />
           </div>
         </div>
       </div>

@@ -2,7 +2,7 @@
 
 App web instalable (PWA) hecha con React + Vite. En el móvil se instala con su icono y se abre a pantalla completa. En el ordenador se ve dentro de un marco de teléfono.
 
-> Los datos (rebajas, tiendas, precios) son **de ejemplo** y están en `src/data.ts`. El login y los avisos todavía no tienen servidor detrás. Mira la sección "Siguientes pasos".
+> Las rebajas, tiendas y precios son **de ejemplo** (`src/data.ts`). Las **cuentas y los datos de cada usuario** funcionan de verdad cuando conectas Supabase (sección 4). Sin Supabase, la app funciona en "modo demo" y guarda todo solo en el móvil.
 
 ---
 
@@ -44,6 +44,24 @@ Abre el enlace publicado en el móvil:
 - **Android (Chrome):** aparece "Instalar aplicación", o menú ⋮ → *Instalar aplicación*.
 - Dentro de la app, en **Ajustes**, también hay un botón para instalarla.
 
+## 4. Cuentas reales con Supabase
+
+1. Crea una cuenta en [supabase.com](https://supabase.com) → **New project**. Nombre: `pilla`. Región: *West EU (Ireland)* o *Central EU (Frankfurt)*. Apunta la contraseña de la base de datos.
+2. **Crear las tablas:** menú izquierdo → **SQL Editor** → *New query* → pega todo el contenido de `supabase/schema.sql` → **Run**. Tiene que decir *Success*.
+3. **Copiar las claves:** pulsa **Connect** (arriba) o ve a *Project Settings → API*. Copia la **Project URL** y la clave **anon / publishable**. Esta clave es pública y se puede poner en la app. La clave `service_role` / `secret` NO se pone nunca.
+4. **Ponerlas en Vercel:** proyecto `pilla` → **Settings → Environment Variables** y añade:
+   - `VITE_SUPABASE_URL` = la Project URL
+   - `VITE_SUPABASE_ANON_KEY` = la clave anon
+   Después: **Deployments** → los tres puntos del último → **Redeploy**.
+5. **Decir a Supabase cuál es tu web:** *Authentication → URL Configuration* → en **Site URL** pon tu enlace de Vercel (por ejemplo `https://pilla-xxxx.vercel.app`) y añádelo también en **Redirect URLs**. Así los correos de confirmación llevan a tu app.
+6. Abre la app, crea una cuenta y confirma el correo. En Supabase, en *Authentication → Users*, verás tu usuaria; en *Table Editor*, tus datos.
+
+**Opcional, entrar con Google:** en Google Cloud crea un "OAuth client ID" (tipo *Web*), pega su ID y secreto en Supabase (*Authentication → Sign In / Providers → Google*) y añade en Vercel `VITE_GOOGLE_LOGIN=true`. La guía oficial: https://supabase.com/docs/guides/auth/social-login/auth-google
+
+**Entrar con Apple** necesita una cuenta de Apple Developer (de pago), así que de momento el botón avisa de que llegará pronto.
+
+> El plan gratuito de Supabase sobra para empezar. Ojo: si un proyecto gratuito pasa una semana sin actividad, Supabase lo pausa. Se reactiva desde el panel.
+
 ---
 
 ## Qué hay en el código
@@ -53,14 +71,17 @@ src/
   main.tsx            arranque y registro del service worker (modo sin conexión)
   App.tsx             pantalla completa en el móvil, marco de teléfono en el ordenador
   PillaApp.tsx        navegación entre pantallas, barra de pestañas, avisos emergentes
-  store.tsx           estado de la app (lo que se guarda en el móvil: sesión, color,
-                      tiendas seguidas, rastreos, búsquedas guardadas…)
+  store.tsx           estado de la app: sesión, color, tiendas seguidas, rastreos y
+                      búsquedas (en el móvil y, con cuenta, sincronizado con Supabase)
+  lib/supabase.ts     conexión con Supabase (lee las claves de las variables de entorno)
+  appIcon.ts          pinta el logo e icono en el color elegido
   data.ts             DATOS DE EJEMPLO → aquí se conectará la API real
   theme.ts            colores, tipografías y estilos comunes
   notify.ts           notificaciones del móvil e "instalar app"
   components/         piezas reutilizables (botones, interruptores, barra de pestañas…)
   screens/            una pantalla o grupo de pantallas por archivo
 public/               iconos de la app
+supabase/schema.sql   tablas y reglas de seguridad de la base de datos
 referencia/           los HTML originales del prototipo de Figma
 ```
 
@@ -77,7 +98,7 @@ referencia/           los HTML originales del prototipo de Figma
 
 ## Siguientes pasos para que sea una app real
 
-1. **Servidor y base de datos** (Supabase o Firebase): cuentas reales con Google/Apple/email y guardar los datos de cada usuario en la nube, no solo en el móvil.
+1. ~~Cuentas reales y datos en la nube~~ → hecho con Supabase (sección 4).
 2. **Rebajas reales:** redes de afiliados (Awin, Tradedoubler…), catálogos de tiendas o lectura de precios de sus webs (respetando sus condiciones de uso). Un proceso diario guarda los precios y así salen el "mínimo histórico" y el Francotirador de verdad.
 3. **Avisos push desde el servidor** (Firebase Cloud Messaging u OneSignal), para avisar aunque la app esté cerrada.
 4. **Mapa real** con Google Maps o Mapbox y la ubicación del usuario.

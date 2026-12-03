@@ -21,7 +21,7 @@ export function Inicio() {
     <div style={screenCol}>
       <header style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "8px 22px 14px", flexShrink: 0 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 9 }}>
-          <Logo size={32} ring={3} />
+          <Logo size={32} />
           <div style={{ font: `700 27px/0.9 ${S.grotesk}`, letterSpacing: "-.05em" }}>PILLA</div>
         </div>
         <div style={{ display: "flex", gap: 10, alignItems: "center" }}>

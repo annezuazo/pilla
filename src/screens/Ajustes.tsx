@@ -15,7 +15,7 @@ function useInstallAvailable() {
 }
 
 export function Ajustes() {
-  const { theme: t, accent, setAccent, notif, setNotif, follows, go, logout, showToast } = usePilla();
+  const { theme: t, accent, setAccent, notif, setNotif, follows, go, logout, showToast, user, isCloud } = usePilla();
   const canInstall = useInstallAvailable();
   const [iosHelp, setIosHelp] = useState(false);
   const accentName = PALETTE.find(o => o.hex === accent)?.name ?? "personalizado";
@@ -105,6 +105,16 @@ export function Ajustes() {
         <div style={rowStyle}>
           <span style={{ font: `600 14px ${S.grotesk}` }}>Antes de que acabe</span>
           <Toggle on={notif.end} onChange={v => setNotif(n => ({ ...n, end: v }))} label="Antes de que acabe" />
+        </div>
+
+        <Label style={{ padding: "20px 0 4px" }}>CUENTA</Label>
+        <div style={rowStyle}>
+          <div style={{ minWidth: 0 }}>
+            <div style={{ font: `600 14px ${S.grotesk}`, overflow: "hidden", textOverflow: "ellipsis" }}>{user?.email ?? "Modo demo"}</div>
+            <div style={{ font: `400 11px/1.4 ${S.font}`, color: t.mid, marginTop: 3 }}>
+              {user ? "Tus tiendas, rastreos y búsquedas se guardan en tu cuenta" : isCloud ? "Sin sesión" : "Todo se guarda solo en este móvil"}
+            </div>
+          </div>
         </div>
 
         <div style={{ marginTop: 34, paddingTop: 22, borderTop: `1px solid ${t.line}` }}>

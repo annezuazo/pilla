@@ -10,7 +10,7 @@ export function Bienvenida() {
       <div aria-hidden style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", pointerEvents: "none" }}>
         <div style={{ font: `700 260px/1 ${S.grotesk}`, letterSpacing: "-.08em", opacity: 0.04 }}>%</div>
       </div>
-      <div style={{ marginTop: 72, position: "relative" }}><Logo size={80} ring={6} /></div>
+      <div style={{ marginTop: 72, position: "relative" }}><Logo size={80} /></div>
       <div style={{ marginTop: 28, position: "relative" }}>
         <h1 style={{ margin: 0, font: `700 52px/0.9 ${S.grotesk}`, letterSpacing: "-.04em" }}>Bienvenido<br />a PILLA.</h1>
         <div style={{ font: `400 16px/1.5 ${S.font}`, color: t.mid, marginTop: 16 }}>El radar de chollos<br />que trabaja por ti.</div>
