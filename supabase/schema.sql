@@ -61,3 +61,12 @@ create policy "busquedas propias" on public.saved_searches
   for all to authenticated
   using ((select auth.uid()) = user_id)
   with check ((select auth.uid()) = user_id);
+
+-- ─── Permisos para la app (obligatorio en proyectos creados desde mayo de 2026) ──
+-- Supabase ya no abre las tablas nuevas a la app automáticamente.
+-- Solo damos acceso a usuarios con sesión; las reglas de arriba limitan cada uno a sus datos.
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on public.profiles       to authenticated;
+grant select, insert, update, delete on public.trackers       to authenticated;
+grant select, insert, update, delete on public.saved_searches to authenticated;
+grant usage, select on all sequences in schema public to authenticated;

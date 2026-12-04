@@ -1,6 +1,9 @@
 # PILLA · radar de rebajas
 
-App web instalable (PWA) hecha con React + Vite. En el móvil se instala con su icono y se abre a pantalla completa. En el ordenador se ve dentro de un marco de teléfono.
+App web instalable (PWA) hecha con React + Vite, con su web de presentación:
+
+- **En el móvil** (o con la app instalada), el enlace abre directamente la app a pantalla completa.
+- **En el ordenador**, `/` es la web de presentación (ES/EUS), con la app funcionando dentro del móvil del inicio, y `/app` abre la app en un marco de teléfono.
 
 > Las rebajas, tiendas y precios son **de ejemplo** (`src/data.ts`). Las **cuentas y los datos de cada usuario** funcionan de verdad cuando conectas Supabase (sección 4). Sin Supabase, la app funciona en "modo demo" y guarda todo solo en el móvil.
 
@@ -69,7 +72,10 @@ Abre el enlace publicado en el móvil:
 ```
 src/
   main.tsx            arranque y registro del service worker (modo sin conexión)
-  App.tsx             pantalla completa en el móvil, marco de teléfono en el ordenador
+  App.tsx             decide qué se ve: app en el móvil, presentación o /app en el ordenador
+  Gate.tsx            espera a saber si hay sesión antes de enseñar la app
+  landing/            web de presentación: Landing.tsx (secciones), landing.css (estilo y
+                      animaciones), effects.ts (fondo vivo, scroll), i18n.ts (textos ES/EUS)
   PillaApp.tsx        navegación entre pantallas, barra de pestañas, avisos emergentes
   store.tsx           estado de la app: sesión, color, tiendas seguidas, rastreos y
                       búsquedas (en el móvil y, con cuenta, sincronizado con Supabase)
