@@ -62,7 +62,7 @@ export function Onboarding2() {
             const on = !!brands[name];
             return (
               <button key={name} className="tap" aria-pressed={on} onClick={() => setBrands(p => ({ ...p, [name]: !p[name] }))}
-                style={{ padding: "11px 16px", borderRadius: 10, border: `1px solid ${on ? t.accent : t.line}`, background: on ? t.accent : "transparent", color: on ? S.paper : t.accent, font: `600 13px ${S.grotesk}`, transition: "background .15s, color .15s" }}>
+                style={{ padding: "11px 16px", borderRadius: 10, border: `1px solid ${on ? t.accent : t.line}`, background: on ? t.accent : "transparent", color: on ? t.onAccent : t.ink, font: `600 13px ${S.grotesk}`, transition: "background .15s, color .15s" }}>
                 {on ? `✓ ${name}` : name}
               </button>
             );
@@ -95,7 +95,7 @@ export function Onboarding() {
             const on = !!follows[name];
             return (
               <button key={name} className="tap" aria-pressed={on} onClick={() => setFollows(p => ({ ...p, [name]: !p[name] }))}
-                style={{ display: "flex", alignItems: "center", gap: 11, padding: "13px 14px", borderRadius: 14, border: `1px solid ${on ? t.accent : t.line}`, background: on ? t.accent : "transparent", color: on ? S.paper : t.accent }}>
+                style={{ display: "flex", alignItems: "center", gap: 11, padding: "13px 14px", borderRadius: 14, border: `1px solid ${on ? t.accent : t.line}`, background: on ? t.accent : "transparent", color: on ? t.onAccent : t.ink }}>
                 <span style={{ width: 30, height: 30, borderRadius: 8, flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center", font: `700 14px ${S.grotesk}`, border: `1px solid ${on ? "rgba(247,243,236,.4)" : t.line}`, background: on ? "rgba(247,243,236,.16)" : "transparent" }}>{name[0]}</span>
                 <span style={{ font: `600 14px ${S.grotesk}`, flex: 1, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{name}</span>
                 {on && <span style={{ font: `700 13px ${S.grotesk}` }}>✓</span>}

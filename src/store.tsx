@@ -34,6 +34,7 @@ export interface Tracker {
 }
 
 type Picks = Record<string, boolean>;
+export type Notice = { text: string; title?: string; onTap?: () => void; ms?: number; id?: number };
 type Notif = { push: boolean; start: boolean; end: boolean };
 export type AuthResult = { ok: boolean; message?: string; needsConfirm?: boolean };
 
@@ -42,7 +43,7 @@ const DEFAULT_FOLLOWS: Picks = Object.fromEntries(STORES.map(s => [s.name, s.fol
 function usePillaState() {
   // Preferencias (en el móvil y, con cuenta, también en la nube)
   const [demoSession, setDemoSession] = usePersistent("session", false);
-  const [accent, setAccent] = usePersistent("accent", "#6a1f2b");
+  const [accent, setAccent] = usePersistent("accent", "#ff3d57");
   const [follows, setFollows] = usePersistent<Picks>("follows", DEFAULT_FOLLOWS);
   const [brands, setBrands] = usePersistent<Picks>("brands", {});
   const [notif, setNotif] = usePersistent<Notif>("notif", { push: true, start: true, end: true });
@@ -68,7 +69,7 @@ function usePillaState() {
   const [filters, setFilters] = useState<string[]>(["−40% o más"]);
   const [authMode, setAuthMode] = useState<"signup" | "login">("signup");
   const [sharing, setSharing] = useState(false);
-  const [toast, setToast] = useState<string | null>(null);
+  const [toast, setToast] = useState<Notice | null>(null);
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const go = useCallback((s: Screen) => {
@@ -97,11 +98,13 @@ function usePillaState() {
     go("detalle");
   }, [go]);
 
-  const showToast = useCallback((msg: string) => {
-    setToast(msg);
+  /** Notificación tipo banner (como las de la web). Sin título, sale "PILLA". */
+  const notify = useCallback((n: Notice) => {
+    setToast({ ...n, id: Date.now() });
     if (toastTimer.current) clearTimeout(toastTimer.current);
-    toastTimer.current = setTimeout(() => setToast(null), 3200);
+    toastTimer.current = setTimeout(() => setToast(null), n.ms ?? 4200);
   }, []);
+  const showToast = useCallback((text: string) => notify({ text }), [notify]);
 
   const hideToast = useCallback(() => {
     setToast(null);
@@ -255,7 +258,7 @@ function usePillaState() {
     trackers, addTracker, removeTracker, savedSearches, addSearch, removeSearch,
     category, setCategory, query, setQuery, filters, setFilters,
     authMode, setAuthMode,
-    sharing, setSharing, toast, showToast, hideToast,
+    sharing, setSharing, toast, showToast, notify, hideToast,
   };
 }
 

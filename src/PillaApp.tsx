@@ -36,7 +36,7 @@ export function PillaApp({ framed }: { framed: boolean }) {
 
   return (
     <div style={{
-      width: "100%", height: "100%", background: S.bg, color: t.accent,
+      width: "100%", height: "100%", background: S.bg, color: t.ink,
       display: "flex", flexDirection: "column", fontFamily: S.font, position: "relative", overflow: "hidden",
       paddingTop: framed ? 0 : "env(safe-area-inset-top)",
     }}>
@@ -46,7 +46,7 @@ export function PillaApp({ framed }: { framed: boolean }) {
       </main>
       {withTabs && <TabBar />}
       <ShareSheet />
-      <Toast withTabs={withTabs} />
+      <Toast framed={framed} />
     </div>
   );
 }

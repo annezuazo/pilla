@@ -71,6 +71,11 @@ input:focus-visible {
   to { transform: none; opacity: 1; }
 }
 
+@keyframes pilla-banner {
+  from { transform: translateY(-120%) scale(.96); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .pilla-skel { animation: none; }
   * { transition: none !important; animation: none !important; }

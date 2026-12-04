@@ -48,6 +48,7 @@ export interface MapStore {
 }
 
 export const PALETTE = [
+  { name: "Rosa", hex: "#ff3d57" },
   { name: "Granate", hex: "#6a1f2b" },
   { name: "Azul", hex: "#23436e" },
   { name: "Verde", hex: "#235a3a" },

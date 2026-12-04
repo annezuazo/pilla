@@ -43,15 +43,25 @@ export function TabBar() {
   );
 }
 
-export function Toast({ withTabs }: { withTabs: boolean }) {
+/** Notificación tipo banner, igual que las de la web: entra desde arriba */
+export function Toast({ framed }: { framed: boolean }) {
   const { theme: t, toast, hideToast } = usePilla();
   if (!toast) return null;
+  const tap = () => { hideToast(); toast.onTap?.(); };
   return (
-    <div role="status" style={{ position: "absolute", left: 0, right: 0, bottom: withTabs ? "calc(90px + env(safe-area-inset-bottom))" : "calc(30px + env(safe-area-inset-bottom))", zIndex: 40, display: "flex", justifyContent: "center", padding: "0 24px", animation: "pilla-up .2s ease-out" }}>
-      <button className="tap" onClick={hideToast}
-        style={{ background: t.accent, color: S.paper, borderRadius: 14, padding: "14px 18px", font: `600 13px/1.3 ${S.grotesk}`, boxShadow: "0 12px 34px rgba(0,0,0,.3)", display: "flex", alignItems: "center", gap: 11, maxWidth: "100%" }}>
-        <span style={{ width: 20, height: 20, flexShrink: 0, borderRadius: "50%", background: "rgba(247,243,236,.2)", display: "flex", alignItems: "center", justifyContent: "center", font: `700 12px ${S.grotesk}` }}>✓</span>
-        <span>{toast}</span>
+    <div role="status" style={{ position: "absolute", left: 0, right: 0, top: framed ? 44 : "calc(10px + env(safe-area-inset-top))", zIndex: 40, padding: "0 10px" }}>
+      <button key={toast.id} className="tap" onClick={tap}
+        style={{ width: "100%", display: "flex", gap: 12, alignItems: "flex-start", padding: "13px 14px", borderRadius: 20, background: "#ffffff", color: "#1c1513",
+          boxShadow: "0 18px 40px rgba(0,0,0,.22), 0 0 0 1px rgba(0,0,0,.04)", animation: "pilla-banner .7s cubic-bezier(.2,1.25,.4,1)" }}>
+        <span aria-hidden style={{ width: 36, height: 36, flexShrink: 0, borderRadius: 10, transform: "rotate(-7deg)", background: t.accent, color: S.paper,
+          display: "flex", alignItems: "center", justifyContent: "center", font: `700 20px/1 ${S.grotesk}` }}>%</span>
+        <span style={{ flex: 1, minWidth: 0, font: `400 13.5px/1.35 ${S.font}` }}>
+          <span style={{ display: "flex", justifyContent: "space-between", gap: 8, marginBottom: 2 }}>
+            <b style={{ font: `700 14px ${S.grotesk}` }}>{toast.title ?? "PILLA"}</b>
+            <small style={{ color: "rgba(28,21,19,.5)", fontSize: 12 }}>ahora</small>
+          </span>
+          <span style={{ display: "block" }}>{toast.text}</span>
+        </span>
       </button>
     </div>
   );
@@ -87,22 +97,22 @@ export function ShareSheet() {
   const optStyle = (primary: boolean) => ({
     flex: 1, padding: "14px 0", borderRadius: 13, textAlign: "center" as const, textDecoration: "none",
     border: primary ? "none" : `1px solid ${t.line}`, background: primary ? t.accent : "transparent",
-    color: primary ? S.paper : t.accent, font: `700 13px ${S.grotesk}`,
+    color: primary ? t.onAccent : t.ink, font: `700 13px ${S.grotesk}`,
   });
 
   return (
     <div onClick={close} style={{ position: "absolute", inset: 0, zIndex: 30, background: "rgba(12,10,8,.55)", display: "flex", flexDirection: "column", justifyContent: "flex-end" }}>
       <div role="dialog" aria-label="Compartir chollazo" onClick={e => e.stopPropagation()}
-        style={{ background: S.bg, borderRadius: "26px 26px 0 0", padding: "16px 22px calc(26px + env(safe-area-inset-bottom))", color: t.accent, animation: "pilla-up .2s ease-out" }}>
+        style={{ background: S.bg, borderRadius: "26px 26px 0 0", padding: "16px 22px calc(26px + env(safe-area-inset-bottom))", color: t.ink, animation: "pilla-up .2s ease-out" }}>
         <div style={{ width: 42, height: 5, borderRadius: 3, background: t.line, margin: "0 auto 14px" }} />
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 15 }}>
           <div style={{ font: `700 19px ${S.grotesk}`, letterSpacing: "-.02em" }}>Compartir chollazo</div>
           <button className="tap" onClick={close} aria-label="Cerrar" style={{ font: `400 20px ${S.grotesk}`, color: t.mid, padding: 4 }}>✕</button>
         </div>
-        <div style={{ background: t.accent, color: S.paper, borderRadius: 20, padding: 18, position: "relative", overflow: "hidden" }}>
+        <div style={{ background: t.accent, color: t.onAccent, borderRadius: 20, padding: 18, position: "relative", overflow: "hidden" }}>
           <div style={{ position: "absolute", right: -22, bottom: -44, font: `700 160px/0.8 ${S.grotesk}`, letterSpacing: "-.06em", opacity: 0.12 }}>%</div>
           <div style={{ display: "flex", alignItems: "center", gap: 7, position: "relative" }}>
-            <div style={{ width: 24, height: 24, background: S.paper, borderRadius: 7, display: "flex", alignItems: "center", justifyContent: "center", font: `700 13px ${S.grotesk}`, color: t.accent, transform: "rotate(-7deg)" }}>%</div>
+            <div style={{ width: 24, height: 24, background: S.paper, borderRadius: 7, display: "flex", alignItems: "center", justifyContent: "center", font: `700 13px ${S.grotesk}`, color: t.ink, transform: "rotate(-7deg)" }}>%</div>
             <span style={{ font: `700 15px ${S.grotesk}`, letterSpacing: "-.03em" }}>PILLA</span>
           </div>
           <div style={{ font: `700 74px/0.82 ${S.grotesk}`, letterSpacing: "-.05em", margin: "16px 0 0", position: "relative" }}>−{deal.off}%</div>

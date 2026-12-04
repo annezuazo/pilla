@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { CATEGORIES, DEALS, type Deal } from "../data";
+import { useEffect, useState } from "react";
+import { ALERTS, CATEGORIES, DEALS, type Deal } from "../data";
 import { useFakeLoading, usePilla } from "../store";
 import { S, btn, screenCol } from "../theme";
 import { BackButton, Chip, Icon, Label, Logo, Row, SkeletonRows, Title, Toggle } from "../components/ui";
@@ -7,9 +7,24 @@ import { notify } from "../notify";
 
 const roundBtn = (line: string) => ({ width: 38, height: 38, border: `1px solid ${line}`, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center" });
 
+// Solo un aviso de bienvenida por sesión, para no agobiar
+let welcomed = false;
+
 export function Inicio() {
-  const { theme: t, go, openDeal, category, setCategory, follows } = usePilla();
+  const { theme: t, go, tab, openDeal, category, setCategory, follows, notify } = usePilla();
   const loading = useFakeLoading(1100);
+
+  // Al entrar, llega un aviso de una de tus tiendas (como en la web)
+  useEffect(() => {
+    if (welcomed) return;
+    const a = ALERTS.find(x => follows[x.store]);
+    if (!a) return;
+    const id = setTimeout(() => {
+      welcomed = true;
+      notify({ title: a.store, text: a.text, onTap: () => tab("avisos"), ms: 6500 });
+    }, 2600);
+    return () => clearTimeout(id);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const cats = CATEGORIES[category] ?? [];
   const filtered = cats.length ? DEALS.filter(d => cats.includes(d.cat)) : DEALS;
@@ -37,9 +52,9 @@ export function Inicio() {
       {loading ? (
         <div className="pilla-skel" style={{ margin: "10px 18px 4px", borderRadius: 20, height: 148, flexShrink: 0 }} />
       ) : hero ? (
-        <button className="tap" onClick={() => openDeal(hero)} style={{ margin: "10px 18px 4px", background: t.accent, color: S.paper, borderRadius: 20, padding: 18, flexShrink: 0, display: "block", animation: "pilla-up .25s ease-out" }}>
+        <button className="tap" onClick={() => openDeal(hero)} style={{ margin: "10px 18px 4px", background: t.accent, color: t.onAccent, borderRadius: 20, padding: 18, flexShrink: 0, display: "block", animation: "pilla-up .25s ease-out" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-            <span style={{ font: `600 10px ${S.mono}`, letterSpacing: ".16em", background: S.paper, color: t.accent, padding: "4px 8px", borderRadius: 4 }}>CHOLLAZO</span>
+            <span style={{ font: `600 10px ${S.mono}`, letterSpacing: ".16em", background: S.paper, color: t.ink, padding: "4px 8px", borderRadius: 4 }}>CHOLLAZO</span>
             <span style={{ font: `500 10px ${S.mono}`, letterSpacing: ".1em", opacity: 0.6 }}>SCORE {hero.score}</span>
           </div>
           <div style={{ font: `700 68px/0.85 ${S.grotesk}`, letterSpacing: "-.04em", margin: "14px 0 6px" }}>−{hero.off}%</div>
@@ -91,7 +106,7 @@ export function Chollazos() {
         {list.map(d => (
           <button key={d.id} className="tap" onClick={() => openDeal(d)} style={{ display: "block", width: "100%", border: `1px solid ${t.line}`, borderRadius: 18, padding: 16, marginBottom: 11 }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-              <span style={{ font: `600 9px ${S.mono}`, letterSpacing: ".14em", background: t.accent, color: S.paper, padding: "4px 7px", borderRadius: 4 }}>★ {d.score}</span>
+              <span style={{ font: `600 9px ${S.mono}`, letterSpacing: ".14em", background: t.accent, color: t.onAccent, padding: "4px 7px", borderRadius: 4 }}>★ {d.score}</span>
               <span style={{ font: `500 10px ${S.mono}`, color: t.mid }}>{d.ends}</span>
             </div>
             <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", marginTop: 12 }}>

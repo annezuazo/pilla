@@ -94,7 +94,7 @@ export function Registro() {
     else setError(r.message ?? "No se ha podido enviar el correo.");
   };
 
-  const social = { display: "flex", alignItems: "center", justifyContent: "center", gap: 11, width: "100%", padding: 15, background: S.card, color: t.accent, border: `1px solid ${t.line}`, borderRadius: 14, font: `700 14px ${S.grotesk}` };
+  const social = { display: "flex", alignItems: "center", justifyContent: "center", gap: 11, width: "100%", padding: 15, background: S.card, color: t.ink, border: `1px solid ${t.line}`, borderRadius: 14, font: `700 14px ${S.grotesk}` };
   const msgBox = (text: string, strong: boolean) => (
     <div role={strong ? "alert" : "status"} style={{ border: `1px solid ${strong ? t.accent : t.line}`, background: strong ? t.soft : S.card, borderRadius: 12, padding: "12px 14px", font: `500 13px/1.45 ${S.font}` }}>{text}</div>
   );
@@ -148,7 +148,7 @@ export function Registro() {
       )}
       <div style={{ textAlign: "center", padding: "22px 0 26px", font: `400 12px ${S.font}`, color: t.mid }}>
         {signup ? "¿Ya tienes cuenta? " : "¿Aún no tienes cuenta? "}
-        <button className="tap" onClick={switchMode} style={{ color: t.accent, fontWeight: 700 }}>{signup ? "Inicia sesión" : "Créala aquí"}</button>
+        <button className="tap" onClick={switchMode} style={{ color: t.ink, fontWeight: 700 }}>{signup ? "Inicia sesión" : "Créala aquí"}</button>
       </div>
     </div>
   );

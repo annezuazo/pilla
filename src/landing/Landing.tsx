@@ -64,8 +64,8 @@ function Notifications({ t }: { t: (k: Key) => string }) {
   const [n, setN] = useState(0);
   useEffect(() => {
     if (QUIET) return;
-    const first = setTimeout(() => setN(1), 2600);
-    const id = setInterval(() => setN(v => v + 1), 3400);
+    const first = setTimeout(() => setN(1), 3000);
+    const id = setInterval(() => setN(v => v + 1), 6500);
     return () => { clearTimeout(first); clearInterval(id); };
   }, []);
   // Las tres últimas, la más nueva arriba
@@ -289,7 +289,7 @@ export function Landing() {
             <button type="button" aria-pressed={lang === "es"} onClick={() => setLang("es")}>ES</button>
             <button type="button" aria-pressed={lang === "eu"} onClick={() => setLang("eu")}>EUS</button>
           </div>
-          <a className="lp-btn lp-btn-hot sm" href="/app">{t("nav.abrir")}</a>
+          <a className="lp-btn lp-btn-hot sm" href="#lleva">{t("nav.abrir")}</a>
         </div>
       </header>
 
@@ -303,8 +303,8 @@ export function Landing() {
             <p className="lp-tag">{t("h.tag")}</p>
             <p className="lp-sub">{t("h.sub")}</p>
             <div className="lp-acc">
-              <a className="lp-btn lp-btn-hot lg" href="/app">{t("h.cta")}<span className="lp-ico-arrow">{I.arrow}</span></a>
-              <a className="lp-btn lp-btn-line" href="#lleva">{t("h.cta2")}</a>
+              <a className="lp-btn lp-btn-hot lg" href="#lleva">{t("h.cta")}<span className="lp-ico-arrow">{I.arrow}</span></a>
+              <a className="lp-btn lp-btn-line" href="/app">{t("h.cta2")}</a>
             </div>
           </div>
           <div className="lp-hero-r">
@@ -352,7 +352,7 @@ export function Landing() {
           <div className="lp-chips" aria-hidden>
             {DEALS.map((d, i) => <span key={d} className="lp-chip" style={{ ["--i" as string]: i }}>{d}</span>)}
           </div>
-          <a className="lp-btn lp-btn-hot lg" href="/app">{t("h.cta")}<span className="lp-ico-arrow">{I.arrow}</span></a>
+          <a className="lp-btn lp-btn-hot lg" href="#lleva">{t("h.cta")}<span className="lp-ico-arrow">{I.arrow}</span></a>
         </section>
       </main>
 

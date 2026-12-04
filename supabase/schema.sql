@@ -7,7 +7,7 @@
 -- Preferencias de cada usuario (una fila por persona)
 create table if not exists public.profiles (
   id          uuid primary key references auth.users (id) on delete cascade,
-  accent      text        not null default '#6a1f2b',
+  accent      text        not null default '#ff3d57',
   follows     jsonb       not null default '{}'::jsonb,  -- tiendas que sigue
   brands      jsonb       not null default '{}'::jsonb,  -- marcas elegidas al empezar
   notif       jsonb       not null default '{"push":true,"start":true,"end":true}'::jsonb,

@@ -9,7 +9,7 @@ export function Avisos() {
   const empty = alerts.length === 0 && trackers.length === 0 && savedSearches.length === 0;
 
   const tag = (text: string, filled: boolean) => (
-    <span style={{ font: `600 9px ${S.mono}`, letterSpacing: ".12em", padding: "4px 7px", borderRadius: 4, whiteSpace: "nowrap", background: filled ? t.accent : "transparent", color: filled ? S.paper : t.accent, border: filled ? "none" : `1px solid ${t.line}` }}>{text}</span>
+    <span style={{ font: `600 9px ${S.mono}`, letterSpacing: ".12em", padding: "4px 7px", borderRadius: 4, whiteSpace: "nowrap", background: filled ? t.accent : "transparent", color: filled ? t.onAccent : t.ink, border: filled ? "none" : `1px solid ${t.line}` }}>{text}</span>
   );
   const remove = { color: t.mid, padding: 6, font: `400 15px ${S.grotesk}` };
 

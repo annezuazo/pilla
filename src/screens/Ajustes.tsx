@@ -44,10 +44,10 @@ export function Ajustes() {
       <Title>AJUSTES</Title>
       <div className="scroll" style={{ padding: "0 22px 22px", flex: 1 }}>
         {!isStandalone() && (
-          <div style={{ background: t.accent, color: S.paper, borderRadius: 16, padding: 16, marginBottom: 18 }}>
+          <div style={{ background: t.accent, color: t.onAccent, borderRadius: 16, padding: 16, marginBottom: 18 }}>
             <div style={{ font: `700 17px ${S.grotesk}` }}>Instala PILLA en tu móvil</div>
             <div style={{ font: `400 13px/1.45 ${S.font}`, opacity: 0.85, marginTop: 6 }}>Con su icono, a pantalla completa y con avisos.</div>
-            <button className="tap" onClick={doInstall} style={{ marginTop: 12, background: S.paper, color: t.accent, borderRadius: 10, padding: "10px 16px", font: `700 13px ${S.grotesk}` }}>
+            <button className="tap" onClick={doInstall} style={{ marginTop: 12, background: S.paper, color: t.ink, borderRadius: 10, padding: "10px 16px", font: `700 13px ${S.grotesk}` }}>
               {canInstall ? "INSTALAR" : "CÓMO INSTALARLA"}
             </button>
             {iosHelp && (
@@ -61,7 +61,7 @@ export function Ajustes() {
         )}
 
         <Label style={{ padding: "4px 0 4px" }}>COLOR DE LA APP</Label>
-        <div style={{ font: `400 12px/1.4 ${S.font}`, color: t.mid, marginBottom: 14 }}>El fondo es siempre blanco roto. Ahora: <strong style={{ color: t.accent }}>{accentName}</strong>.</div>
+        <div style={{ font: `400 12px/1.4 ${S.font}`, color: t.mid, marginBottom: 14 }}>El fondo es siempre blanco roto. Ahora: <strong style={{ color: t.ink }}>{accentName}</strong>.</div>
         <div style={{ display: "flex", flexWrap: "wrap", gap: "16px 10px", paddingBottom: 6 }}>
           {PALETTE.map(o => (
             <button key={o.hex} className="tap" onClick={() => setAccent(o.hex)} aria-pressed={o.hex === accent} aria-label={`Color ${o.name}`}

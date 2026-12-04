@@ -7,12 +7,12 @@ const es = {
   "nav.que": "Qué hace",
   "nav.como": "Cómo funciona",
   "nav.lleva": "Llévatela",
-  "nav.abrir": "Abrir PILLA",
+  "nav.abrir": "Descárgala",
 
   "h.tag": "Pilla el chollo antes que nadie.",
   "h.sub": "El radar de rebajas que vigila tus tiendas favoritas y te avisa cuando un precio merece la pena de verdad.",
-  "h.cta": "Abrir PILLA",
-  "h.cta2": "Instálala en el móvil",
+  "h.cta": "Descárgala gratis",
+  "h.cta2": "Pruébala en el ordenador",
   "h.prueba": "Es la app de verdad: tócala.",
 
   "n1.t": "Prozis · −60%", "n1.d": "Precio mínimo histórico. Acaba mañana.",
@@ -58,12 +58,12 @@ const eu: typeof es = {
   "nav.que": "Zer egiten du",
   "nav.como": "Nola funtzionatzen du",
   "nav.lleva": "Eraman zurekin",
-  "nav.abrir": "Ireki PILLA",
+  "nav.abrir": "Deskargatu",
 
   "h.tag": "Harrapatu aukera, beste inork baino lehen.",
   "h.sub": "Zure denda gogokoenak zaintzen dituen merkealdien radarra. Prezio batek benetan merezi duenean abisatzen dizu.",
-  "h.cta": "Ireki PILLA",
-  "h.cta2": "Instalatu mugikorrean",
+  "h.cta": "Deskargatu doan",
+  "h.cta2": "Probatu ordenagailuan",
   "h.prueba": "Benetako aplikazioa da: ukitu.",
 
   "n1.t": "Prozis · −60%", "n1.d": "Inoizko preziorik baxuena. Bihar amaitzen da.",

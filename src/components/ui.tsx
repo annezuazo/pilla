@@ -62,7 +62,7 @@ export function Chip({ active, onClick, children, size = 12 }: { active: boolean
     <button className="tap" onClick={onClick} aria-pressed={active}
       style={{
         font: `${active ? 600 : 500} ${size}px ${S.grotesk}`, padding: "8px 13px",
-        background: active ? t.accent : "transparent", color: active ? S.paper : t.accent,
+        background: active ? t.accent : "transparent", color: active ? t.onAccent : t.ink,
         border: `1px solid ${active ? t.accent : t.line}`, borderRadius: 8,
         transition: "background .15s, color .15s", whiteSpace: "nowrap",
       }}>

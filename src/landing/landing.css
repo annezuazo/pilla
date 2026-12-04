@@ -110,7 +110,7 @@ html:has(.lp) { scroll-behavior: smooth; scroll-padding-top: 80px; }
 .lp-notif { --pos: 0; position: absolute; inset: 0 0 auto 0; height: 74px; overflow: hidden; display: flex; gap: 12px; align-items: flex-start; padding: 13px 14px; border-radius: 20px;
   background: #f7f3ec; color: #1c1513; box-shadow: 0 18px 40px rgba(0, 0, 0, .45);
   transform: translateY(calc(var(--pos) * 14px)) scale(calc(1 - var(--pos) * .05)); opacity: calc(1 - var(--pos) * .35); z-index: calc(3 - var(--pos)); filter: brightness(calc(1 - var(--pos) * .12));
-  transition: transform .5s cubic-bezier(.2, .8, .2, 1), opacity .5s; animation: lp-notif .6s cubic-bezier(.2, 1.3, .4, 1); }
+  transition: transform .8s cubic-bezier(.2, .8, .2, 1), opacity .8s; animation: lp-notif .9s cubic-bezier(.2, 1.2, .4, 1); }
 @keyframes lp-notif { from { transform: translate(-40px, -10px) scale(.9); opacity: 0; } }
 .lp-notif-ico { width: 34px; height: 34px; flex-shrink: 0; border-radius: 10px; display: grid; place-items: center; transform: rotate(-7deg);
   background: linear-gradient(150deg, var(--hot), var(--hot-d)); color: var(--ink); font: 700 19px/1 var(--grot); }
@@ -205,6 +205,8 @@ html:has(.lp) { scroll-behavior: smooth; scroll-padding-top: 80px; }
 .lp-card b { font: 600 21px var(--grot); letter-spacing: -.01em; }
 .lp-card small { color: var(--ink2); font-size: 15px; line-height: 1.5; }
 .lp-card.qr { border-color: rgba(255, 61, 87, .4); }
+#lleva:target .lp-card.qr { animation: lp-llama 1.6s .5s ease-out 2; }
+@keyframes lp-llama { 0% { box-shadow: 0 0 0 0 rgba(255, 61, 87, .7); } 100% { box-shadow: 0 0 0 26px rgba(255, 61, 87, 0); } }
 .lp-qr { display: grid; gap: 16px; }
 .lp-qr-img { width: 100%; max-width: 168px; aspect-ratio: 1; border-radius: 16px; overflow: hidden; background: var(--ink); padding: 8px; }
 .lp-qr-img svg { width: 100%; height: 100%; display: block; }

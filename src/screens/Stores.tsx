@@ -10,7 +10,7 @@ function ListMapSwitch({ value }: { value: "lista" | "mapa" }) {
     const on = value === key;
     return (
       <button className="tap" aria-pressed={on} onClick={() => !on && tab(key === "lista" ? "tiendas" : "mapa")}
-        style={{ font: `700 11px ${S.grotesk}`, letterSpacing: ".04em", padding: "10px 18px", background: on ? t.accent : "transparent", color: on ? S.paper : t.accent }}>
+        style={{ font: `700 11px ${S.grotesk}`, letterSpacing: ".04em", padding: "10px 18px", background: on ? t.accent : "transparent", color: on ? t.onAccent : t.ink }}>
         {text}
       </button>
     );
@@ -46,7 +46,7 @@ export function Tiendas() {
               </div>
               <div style={{ font: `700 16px ${S.grotesk}`, minWidth: 42, textAlign: "right", whiteSpace: "nowrap" }}>{s.off}</div>
               <button className="tap" onClick={() => toggle(s.name)} aria-pressed={on} aria-label={on ? `Dejar de seguir ${s.name}` : `Seguir ${s.name}`}
-                style={{ width: 40, height: 34, display: "flex", alignItems: "center", justifyContent: "center", font: `600 13px ${S.mono}`, background: on ? t.accent : "transparent", color: on ? S.paper : t.accent, border: `1px solid ${on ? t.accent : t.line}`, borderRadius: 8 }}>
+                style={{ width: 40, height: 34, display: "flex", alignItems: "center", justifyContent: "center", font: `600 13px ${S.mono}`, background: on ? t.accent : "transparent", color: on ? t.onAccent : t.ink, border: `1px solid ${on ? t.accent : t.line}`, borderRadius: 8 }}>
                 {on ? "✓" : "+"}
               </button>
             </Row>
@@ -74,8 +74,8 @@ export function Mapa() {
             <button key={m.name} className="tap" aria-label={`${m.name} ${m.off}`} onClick={e => { e.stopPropagation(); setSel(m); }}
               style={{ position: "absolute", top: m.top, left: m.left, transform: "translate(-50%,-100%)", zIndex: on ? 4 : 3 }}>
               {on
-                ? <span style={{ display: "block", font: `700 12px ${S.grotesk}`, letterSpacing: ".04em", background: t.accent, color: S.paper, padding: "8px 12px", borderRadius: 9, boxShadow: "0 6px 16px rgba(0,0,0,.25)", whiteSpace: "nowrap" }}>{m.name} {m.off}</span>
-                : <span style={{ width: 36, height: 36, borderRadius: "50%", background: t.accent, color: S.paper, display: "flex", alignItems: "center", justifyContent: "center", font: `700 14px ${S.grotesk}`, boxShadow: "0 4px 10px rgba(0,0,0,.22),0 0 0 3px #e8e3da" }}>{m.initial}</span>}
+                ? <span style={{ display: "block", font: `700 12px ${S.grotesk}`, letterSpacing: ".04em", background: t.accent, color: t.onAccent, padding: "8px 12px", borderRadius: 9, boxShadow: "0 6px 16px rgba(0,0,0,.25)", whiteSpace: "nowrap" }}>{m.name} {m.off}</span>
+                : <span style={{ width: 36, height: 36, borderRadius: "50%", background: t.accent, color: t.onAccent, display: "flex", alignItems: "center", justifyContent: "center", font: `700 14px ${S.grotesk}`, boxShadow: "0 4px 10px rgba(0,0,0,.22),0 0 0 3px #e8e3da" }}>{m.initial}</span>}
             </button>
           );
         })}
@@ -94,7 +94,7 @@ export function Mapa() {
             <div style={{ font: `400 14px/1.45 ${S.font}`, marginTop: 12 }}>{sel.desc}</div>
             <div style={{ font: `500 11px ${S.mono}`, color: t.mid, marginTop: 10 }}>{sel.addr} · a {MAP_DIST[sel.name]}</div>
             <a href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${sel.name}, ${sel.addr}`)}`} target="_blank" rel="noopener noreferrer"
-              style={{ display: "block", textAlign: "center", textDecoration: "none", marginTop: 16, padding: 15, background: t.accent, color: S.paper, borderRadius: 12, font: `700 13px ${S.mono}`, letterSpacing: ".06em" }}>
+              style={{ display: "block", textAlign: "center", textDecoration: "none", marginTop: 16, padding: 15, background: t.accent, color: t.onAccent, borderRadius: 12, font: `700 13px ${S.mono}`, letterSpacing: ".06em" }}>
               CÓMO LLEGAR ↗
             </a>
           </div>
