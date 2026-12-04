@@ -1,26 +1,29 @@
 import { ONB_BRANDS, ONB_CATALOG } from "../data";
 import { usePilla } from "../store";
 import { S, btn, screenCol } from "../theme";
-import { BackButton, Label, Logo } from "../components/ui";
+import { BackButton, Label, LiveBg, Logo, rise } from "../components/ui";
 
 export function Bienvenida() {
   const { theme: t, go } = usePilla();
   return (
     <div style={{ ...screenCol, padding: "0 26px", position: "relative", overflow: "hidden" }}>
-      <div aria-hidden style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", pointerEvents: "none" }}>
-        <div style={{ font: `700 260px/1 ${S.grotesk}`, letterSpacing: "-.08em", opacity: 0.04 }}>%</div>
+      <LiveBg />
+      <div aria-hidden className="pilla-rise" style={{ ...rise(1.4), position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", pointerEvents: "none" }}>
+        <div style={{ font: `700 260px/1 ${S.grotesk}`, letterSpacing: "-.08em", opacity: 0.05 }}>%</div>
       </div>
-      <div style={{ marginTop: 72, position: "relative" }}><Logo size={80} /></div>
+      <div style={{ marginTop: 72, position: "relative" }}><Logo size={80} animate /></div>
       <div style={{ marginTop: 28, position: "relative" }}>
-        <h1 style={{ margin: 0, font: `700 52px/0.9 ${S.grotesk}`, letterSpacing: "-.04em" }}>Bienvenido<br />a PILLA.</h1>
-        <div style={{ font: `400 16px/1.5 ${S.font}`, color: t.mid, marginTop: 16 }}>El radar de chollos<br />que trabaja por ti.</div>
+        <h1 className="pilla-slide" style={{ margin: 0, font: `700 52px/0.9 ${S.grotesk}`, letterSpacing: "-.04em" }}>Bienvenido<br />a PILLA<span style={{ color: t.accent }}>.</span></h1>
+        <div className="pilla-rise" style={{ ...rise(1.1), font: `400 16px/1.5 ${S.font}`, color: t.mid, marginTop: 16 }}>El radar de chollos<br />que trabaja por ti.</div>
       </div>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 28, position: "relative" }}>
-        {["−60% en Prozis hoy", "Mínimo histórico Nike", "Alerta Gymshark activa"].map(x => (
-          <div key={x} style={{ font: `500 11px ${S.mono}`, letterSpacing: ".06em", padding: "6px 12px", border: `1px solid ${t.line}`, borderRadius: 6, color: t.mid }}>{x}</div>
+      <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 8, marginTop: 28, position: "relative" }}>
+        {["−60% en Prozis hoy", "Mínimo histórico en Nike", "Alerta Gymshark activa"].map((x, i) => (
+          <div key={x} className="pilla-rise" style={{ ...rise(1.5 + i * 0.45), display: "flex", alignItems: "center", gap: 8, font: `500 12px ${S.mono}`, letterSpacing: ".04em", padding: "8px 12px", border: `1px solid ${t.line}`, background: t.card, borderRadius: 10, color: t.ink }}>
+            <span style={{ width: 7, height: 7, borderRadius: "50%", background: t.accent, boxShadow: `0 0 10px ${t.accent}` }} />{x}
+          </div>
         ))}
       </div>
-      <div style={{ marginTop: "auto", paddingBottom: "calc(36px + env(safe-area-inset-bottom))", position: "relative" }}>
+      <div className="pilla-rise" style={{ ...rise(2.6), marginTop: "auto", paddingBottom: "calc(36px + env(safe-area-inset-bottom))", position: "relative" }}>
         <button className="tap" onClick={() => go("onboarding2")} style={{ ...btn(t), padding: 20 }}>EMPEZAR</button>
         <div style={{ font: `400 11px/1.4 ${S.font}`, color: t.mid, textAlign: "center", marginTop: 12 }}>Gratis · Sin tarjeta · Sin spam</div>
       </div>
@@ -61,8 +64,8 @@ export function Onboarding2() {
           {ONB_BRANDS.map(name => {
             const on = !!brands[name];
             return (
-              <button key={name} className="tap" aria-pressed={on} onClick={() => setBrands(p => ({ ...p, [name]: !p[name] }))}
-                style={{ padding: "11px 16px", borderRadius: 10, border: `1px solid ${on ? t.accent : t.line}`, background: on ? t.accent : "transparent", color: on ? t.onAccent : t.ink, font: `600 13px ${S.grotesk}`, transition: "background .15s, color .15s" }}>
+              <button key={name} className="tap pilla-rise" aria-pressed={on} onClick={() => setBrands(p => ({ ...p, [name]: !p[name] }))}
+                style={{ ...rise(0.1 + ONB_BRANDS.indexOf(name) * 0.04), padding: "11px 16px", borderRadius: 10, border: `1px solid ${on ? t.accent : t.line}`, background: on ? t.accent : "transparent", color: on ? t.onAccent : t.ink, font: `600 13px ${S.grotesk}`, transition: "background .15s, color .15s" }}>
                 {on ? `✓ ${name}` : name}
               </button>
             );

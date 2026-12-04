@@ -2,10 +2,10 @@ import { usePilla } from "./store";
 import { PillaApp } from "./PillaApp";
 
 function Splash() {
-  const { accent } = usePilla();
+  const { theme: t } = usePilla();
   return (
-    <div style={{ height: "100%", display: "flex", alignItems: "center", justifyContent: "center", background: "#f4efe6" }}>
-      <div style={{ width: 72, height: 72, borderRadius: 21, background: accent, transform: "rotate(-7deg)", display: "flex", alignItems: "center", justifyContent: "center", color: "#f7f3ec", font: "700 40px 'Space Grotesk', system-ui" }}>%</div>
+    <div style={{ height: "100%", display: "flex", alignItems: "center", justifyContent: "center", background: t.bg }}>
+      <div style={{ width: 72, height: 72, borderRadius: 21, background: t.accent, boxShadow: t.mode === "dark" ? `0 0 40px ${t.soft}` : "none", transform: "rotate(-7deg)", display: "flex", alignItems: "center", justifyContent: "center", color: "#f7f3ec", font: "700 40px 'Space Grotesk', system-ui" }}>%</div>
     </div>
   );
 }

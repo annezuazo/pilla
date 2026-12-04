@@ -93,6 +93,8 @@ referencia/           los HTML originales del prototipo de Figma
 
 ## Qué funciona ya de verdad
 
+- Modo oscuro (por defecto) y claro, con 7 colores, en Ajustes. El modo se guarda en cada dispositivo; el color, en la cuenta.
+- Entrada y bienvenida animadas; con la sesión guardada se entra directo al inicio.
 - Registro con validación de correo y contraseña (8 caracteres + un número).
 - Se recuerda la sesión, el color elegido, las tiendas que sigues, tus rastreos y tus búsquedas guardadas (en el propio móvil).
 - El buscador filtra de verdad por texto y por filtros.

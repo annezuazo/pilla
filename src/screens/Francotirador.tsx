@@ -58,7 +58,7 @@ export function Francotirador() {
       <div className="scroll" style={{ padding: "6px 22px 0", flex: 1 }}>
         <div style={{ font: `400 13px/1.45 ${S.font}`, color: t.mid }}>Rastrea un <strong style={{ color: t.ink }}>producto concreto</strong>, no toda la marca. Pega el enlace y te avisamos cuando baje del precio que quieras.</div>
         <Label style={{ padding: "20px 0 8px" }}>URL DEL PRODUCTO</Label>
-        <div style={{ display: "flex", alignItems: "center", gap: 10, background: S.card, border: `1px solid ${url && !product ? t.accent : t.line}`, borderRadius: 12, padding: "12px 14px" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 10, background: t.card, border: `1px solid ${url && !product ? t.accent : t.line}`, borderRadius: 12, padding: "12px 14px" }}>
           <span style={{ opacity: 0.6, display: "flex" }}>{Icon.link}</span>
           <input type="url" inputMode="url" value={url} onChange={e => setUrl(e.target.value)} placeholder="https://tienda.com/producto…" aria-label="Enlace del producto" style={{ ...inputStyle(t), fontFamily: S.mono, fontSize: 14 }} />
           {url && <button className="tap" onClick={() => setUrl("")} aria-label="Borrar enlace" style={{ color: t.mid, padding: 2 }}>✕</button>}

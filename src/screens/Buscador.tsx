@@ -48,7 +48,7 @@ export function Buscador() {
     <div style={screenCol}>
       <form onSubmit={submit} role="search" style={{ display: "flex", alignItems: "center", gap: 8, padding: "8px 22px 4px", flexShrink: 0 }}>
         <BackButton />
-        <div style={{ flex: 1, display: "flex", alignItems: "center", gap: 10, background: S.card, border: `1px solid ${t.line}`, borderRadius: 12, padding: "11px 14px" }}>
+        <div style={{ flex: 1, display: "flex", alignItems: "center", gap: 10, background: t.card, border: `1px solid ${t.line}`, borderRadius: 12, padding: "11px 14px" }}>
           <span style={{ opacity: 0.65, display: "flex" }}>{Icon.search}</span>
           <input type="text" enterKeyHint="search" value={query} onChange={e => setQuery(e.target.value)} placeholder="Buscar chollos…" aria-label="Buscar chollos" style={inputStyle(t)} autoFocus />
           {query && <button type="button" className="tap" onClick={() => setQuery("")} aria-label="Borrar búsqueda" style={{ color: t.mid, padding: 2 }}>✕</button>}

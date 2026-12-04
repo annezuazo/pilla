@@ -2,7 +2,7 @@ import { useState } from "react";
 import { usePilla } from "../store";
 import { googleLogin } from "../lib/supabase";
 import { S, btn, inputStyle, screenCol } from "../theme";
-import { BackButton, Icon, Label, Logo } from "../components/ui";
+import { BackButton, Icon, Label, LiveBg, Logo, rise } from "../components/ui";
 
 export function Login() {
   const { theme: t, go, isCloud, demoLogin, signInGoogle, showToast, setAuthMode } = usePilla();
@@ -13,13 +13,16 @@ export function Login() {
 
   return (
     <div style={{ ...screenCol, padding: "0 26px", position: "relative", overflow: "hidden" }}>
-      <div aria-hidden style={{ position: "absolute", top: 110, left: 0, font: `700 152px/0.8 ${S.grotesk}`, letterSpacing: "-.06em", opacity: 0.07, pointerEvents: "none", whiteSpace: "nowrap" }}>−60%</div>
-      <div style={{ marginTop: 66, position: "relative", display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 24 }}>
-        <Logo size={104} />
-        <div style={{ font: `700 84px/0.82 ${S.grotesk}`, letterSpacing: "-.05em" }}>PILLA</div>
-        <div style={{ font: `400 16px/1.45 ${S.font}`, color: t.mid, marginTop: -6 }}>El radar de chollos que trabaja por ti.</div>
+      <LiveBg />
+      <div aria-hidden className="pilla-rise" style={{ ...rise(1.6), position: "absolute", top: 110, left: 0, pointerEvents: "none" }}>
+        <div style={{ font: `700 152px/0.8 ${S.grotesk}`, letterSpacing: "-.06em", opacity: 0.06, whiteSpace: "nowrap" }}>−60%</div>
       </div>
-      <div style={{ marginTop: "auto", paddingBottom: "calc(30px + env(safe-area-inset-bottom))", display: "flex", flexDirection: "column", gap: 10, position: "relative" }}>
+      <div style={{ marginTop: 66, position: "relative", display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 24 }}>
+        <Logo size={104} animate />
+        <div className="pilla-slide" style={{ font: `700 84px/0.82 ${S.grotesk}`, letterSpacing: "-.05em" }}>PILLA</div>
+        <div className="pilla-rise" style={{ ...rise(1.2), font: `400 16px/1.45 ${S.font}`, color: t.mid, marginTop: -6 }}>El radar de chollos que trabaja por ti.</div>
+      </div>
+      <div className="pilla-rise" style={{ ...rise(1.45), marginTop: "auto", paddingBottom: "calc(30px + env(safe-area-inset-bottom))", display: "flex", flexDirection: "column", gap: 10, position: "relative" }}>
         {isCloud ? (
           <>
             <button className="tap" onClick={() => toForm("signup")} style={btn(t)}>Crear cuenta con email</button>
@@ -58,7 +61,7 @@ export function Registro() {
   const ok = emailOk && passOk;
 
   const field = (bad: boolean) => ({
-    background: S.card, border: `1px solid ${bad ? t.accent : t.line}`, borderRadius: 12,
+    background: t.card, border: `1px solid ${bad ? t.accent : t.line}`, borderRadius: 12,
     padding: "13px 15px", display: "flex", alignItems: "center", gap: 10,
   });
 
@@ -94,9 +97,9 @@ export function Registro() {
     else setError(r.message ?? "No se ha podido enviar el correo.");
   };
 
-  const social = { display: "flex", alignItems: "center", justifyContent: "center", gap: 11, width: "100%", padding: 15, background: S.card, color: t.ink, border: `1px solid ${t.line}`, borderRadius: 14, font: `700 14px ${S.grotesk}` };
+  const social = { display: "flex", alignItems: "center", justifyContent: "center", gap: 11, width: "100%", padding: 15, background: t.card, color: t.ink, border: `1px solid ${t.line}`, borderRadius: 14, font: `700 14px ${S.grotesk}` };
   const msgBox = (text: string, strong: boolean) => (
-    <div role={strong ? "alert" : "status"} style={{ border: `1px solid ${strong ? t.accent : t.line}`, background: strong ? t.soft : S.card, borderRadius: 12, padding: "12px 14px", font: `500 13px/1.45 ${S.font}` }}>{text}</div>
+    <div role={strong ? "alert" : "status"} style={{ border: `1px solid ${strong ? t.accent : t.line}`, background: strong ? t.soft : t.card, borderRadius: 12, padding: "12px 14px", font: `500 13px/1.45 ${S.font}` }}>{text}</div>
   );
 
   return (

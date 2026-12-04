@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { User } from "@supabase/supabase-js";
 import { STORES, type Deal, type Screen } from "./data";
-import { makeTheme, type Theme } from "./theme";
+import { makeTheme, type Mode, type Theme } from "./theme";
 import { applyAppIcon } from "./appIcon";
 import { authError, cloud } from "./lib/supabase";
 
@@ -44,6 +44,7 @@ function usePillaState() {
   // Preferencias (en el móvil y, con cuenta, también en la nube)
   const [demoSession, setDemoSession] = usePersistent("session", false);
   const [accent, setAccent] = usePersistent("accent", "#ff3d57");
+  const [mode, setMode] = usePersistent<Mode>("mode", "dark");
   const [follows, setFollows] = usePersistent<Picks>("follows", DEFAULT_FOLLOWS);
   const [brands, setBrands] = usePersistent<Picks>("brands", {});
   const [notif, setNotif] = usePersistent<Notif>("notif", { push: true, start: true, end: true });
@@ -61,6 +62,7 @@ function usePillaState() {
   const screenRef = useRef(screen);
   screenRef.current = screen;
   const [, setStack] = useState<Screen[]>([]);
+  const bootWithSession = useRef(false);
   const [deal, setDeal] = useState<Deal | null>(null);
 
   // Estado de uso (se mantiene al cambiar de pantalla)
@@ -116,7 +118,10 @@ function usePillaState() {
   useEffect(() => {
     if (!cloud) return;
     cloud.auth.getSession().then(({ data }) => {
-      setUser(data.session?.user ?? null);
+      const u = data.session?.user ?? null;
+      // Con sesión guardada, directos al inicio: nada de ver el login un instante
+      if (u) { bootWithSession.current = true; setScreen("inicio"); }
+      setUser(u);
       setAuthReady(true);
     });
     const { data } = cloud.auth.onAuthStateChange((_e, session) => setUser(session?.user ?? null));
@@ -163,7 +168,12 @@ function usePillaState() {
       if (screenRef.current === "login" || screenRef.current === "registro") {
         setStack([]);
         setScreen(isNew ? "bienvenida" : "inicio");
+      } else if (isNew && bootWithSession.current) {
+        // Recién confirmado el correo: primera vez en la app
+        setStack([]);
+        setScreen("bienvenida");
       }
+      bootWithSession.current = false;
     })();
     return () => { cancelled = true; };
   }, [userId]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -246,11 +256,17 @@ function usePillaState() {
     if (cloud && userId) cloud.from("saved_searches").delete().eq("user_id", userId).eq("query", q).then();
   }, [setSavedSearches, userId]);
 
-  const theme: Theme = useMemo(() => makeTheme(accent), [accent]);
-  useEffect(() => applyAppIcon(accent), [accent]);
+  const theme: Theme = useMemo(() => makeTheme(accent, mode), [accent, mode]);
+  useEffect(() => applyAppIcon(theme.accent, mode), [theme.accent, mode]);
+  // Fondo de la página y color de la barra del navegador (no en la web de presentación)
+  useEffect(() => {
+    if (document.querySelector(".lp")) return;
+    document.body.style.background = theme.bg;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme.bg);
+  }, [theme.bg]);
 
   return {
-    theme, accent, setAccent,
+    theme, accent, setAccent, mode, setMode,
     screen, go, tab, goBack, openDeal, deal,
     isCloud: !!cloud, authReady, user, loggedIn,
     demoLogin, signUp, signIn, signInGoogle, resetPassword, logout,

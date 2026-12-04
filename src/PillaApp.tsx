@@ -36,7 +36,8 @@ export function PillaApp({ framed }: { framed: boolean }) {
 
   return (
     <div style={{
-      width: "100%", height: "100%", background: S.bg, color: t.ink,
+      width: "100%", height: "100%", background: t.bg, color: t.ink, colorScheme: t.mode,
+      ["--skel1" as string]: t.skel1, ["--skel2" as string]: t.skel2,
       display: "flex", flexDirection: "column", fontFamily: S.font, position: "relative", overflow: "hidden",
       paddingTop: framed ? 0 : "env(safe-area-inset-top)",
     }}>

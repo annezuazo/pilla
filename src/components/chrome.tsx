@@ -103,7 +103,7 @@ export function ShareSheet() {
   return (
     <div onClick={close} style={{ position: "absolute", inset: 0, zIndex: 30, background: "rgba(12,10,8,.55)", display: "flex", flexDirection: "column", justifyContent: "flex-end" }}>
       <div role="dialog" aria-label="Compartir chollazo" onClick={e => e.stopPropagation()}
-        style={{ background: S.bg, borderRadius: "26px 26px 0 0", padding: "16px 22px calc(26px + env(safe-area-inset-bottom))", color: t.ink, animation: "pilla-up .2s ease-out" }}>
+        style={{ background: t.raised, borderRadius: "26px 26px 0 0", padding: "16px 22px calc(26px + env(safe-area-inset-bottom))", color: t.ink, animation: "pilla-up .2s ease-out" }}>
         <div style={{ width: 42, height: 5, borderRadius: 3, background: t.line, margin: "0 auto 14px" }} />
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 15 }}>
           <div style={{ font: `700 19px ${S.grotesk}`, letterSpacing: "-.02em" }}>Compartir chollazo</div>
@@ -112,7 +112,7 @@ export function ShareSheet() {
         <div style={{ background: t.accent, color: t.onAccent, borderRadius: 20, padding: 18, position: "relative", overflow: "hidden" }}>
           <div style={{ position: "absolute", right: -22, bottom: -44, font: `700 160px/0.8 ${S.grotesk}`, letterSpacing: "-.06em", opacity: 0.12 }}>%</div>
           <div style={{ display: "flex", alignItems: "center", gap: 7, position: "relative" }}>
-            <div style={{ width: 24, height: 24, background: S.paper, borderRadius: 7, display: "flex", alignItems: "center", justifyContent: "center", font: `700 13px ${S.grotesk}`, color: t.ink, transform: "rotate(-7deg)" }}>%</div>
+            <div style={{ width: 24, height: 24, background: S.paper, borderRadius: 7, display: "flex", alignItems: "center", justifyContent: "center", font: `700 13px ${S.grotesk}`, color: t.onPaper, transform: "rotate(-7deg)" }}>%</div>
             <span style={{ font: `700 15px ${S.grotesk}`, letterSpacing: "-.03em" }}>PILLA</span>
           </div>
           <div style={{ font: `700 74px/0.82 ${S.grotesk}`, letterSpacing: "-.05em", margin: "16px 0 0", position: "relative" }}>−{deal.off}%</div>
@@ -124,7 +124,7 @@ export function ShareSheet() {
             <div style={{ font: `500 10px ${S.mono}`, opacity: 0.7 }}>pilla.app</div>
           </div>
         </div>
-        <div style={{ marginTop: 15, background: S.card, border: `1px solid ${t.line}`, borderRadius: 14, padding: "13px 15px", font: `400 14px/1.45 ${S.font}` }}>{text}</div>
+        <div style={{ marginTop: 15, background: t.card, border: `1px solid ${t.line}`, borderRadius: 14, padding: "13px 15px", font: `400 14px/1.45 ${S.font}` }}>{text}</div>
         <div style={{ display: "flex", gap: 10, marginTop: 15 }}>
           <a href={`https://wa.me/?text=${encodeURIComponent(`${text} ${url}`)}`} target="_blank" rel="noopener noreferrer" onClick={close} style={optStyle(true)}>WhatsApp</a>
           {canNativeShare && <button className="tap" onClick={nativeShare} style={optStyle(false)}>Más…</button>}

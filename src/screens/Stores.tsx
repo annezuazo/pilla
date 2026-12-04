@@ -64,7 +64,7 @@ export function Mapa() {
     <div style={screenCol}>
       <Title sub={`Bilbao · ${MAP_STORES.length} tiendas con rebajas activas`}>CERCA DE TI</Title>
       <div style={{ padding: "0 22px 12px", marginTop: -12, flexShrink: 0 }}><ListMapSwitch value="mapa" /></div>
-      <div onClick={() => setSel(null)} style={{ position: "relative", flex: 1, overflow: "hidden", margin: "0 14px 14px", borderRadius: 20, border: `1px solid ${t.line}`, background: "#e8e3da", backgroundImage: "repeating-linear-gradient(0deg,transparent 0 41px,rgba(20,19,15,.055) 41px 42px),repeating-linear-gradient(90deg,transparent 0 49px,rgba(20,19,15,.055) 49px 50px)" }}>
+      <div onClick={() => setSel(null)} style={{ position: "relative", flex: 1, overflow: "hidden", margin: "0 14px 14px", borderRadius: 20, border: `1px solid ${t.line}`, background: t.map, backgroundImage: `repeating-linear-gradient(0deg,transparent 0 41px,${t.mapLine} 41px 42px),repeating-linear-gradient(90deg,transparent 0 49px,${t.mapLine} 49px 50px)` }}>
         <div style={{ position: "absolute", top: "-12%", left: "-30%", width: "160%", height: 90, background: "rgba(72,98,112,.16)", transform: "rotate(-26deg)", borderRadius: 40 }} />
         <div style={{ position: "absolute", top: "36%", left: "-30%", width: "160%", height: 50, background: "rgba(72,98,112,.12)", transform: "rotate(-26deg)", borderRadius: 30 }} />
         <div style={{ position: "absolute", top: "9%", left: "6%", width: 92, height: 68, background: "rgba(108,124,82,.20)", borderRadius: "18px 30px 22px 26px" }} />
@@ -75,13 +75,13 @@ export function Mapa() {
               style={{ position: "absolute", top: m.top, left: m.left, transform: "translate(-50%,-100%)", zIndex: on ? 4 : 3 }}>
               {on
                 ? <span style={{ display: "block", font: `700 12px ${S.grotesk}`, letterSpacing: ".04em", background: t.accent, color: t.onAccent, padding: "8px 12px", borderRadius: 9, boxShadow: "0 6px 16px rgba(0,0,0,.25)", whiteSpace: "nowrap" }}>{m.name} {m.off}</span>
-                : <span style={{ width: 36, height: 36, borderRadius: "50%", background: t.accent, color: t.onAccent, display: "flex", alignItems: "center", justifyContent: "center", font: `700 14px ${S.grotesk}`, boxShadow: "0 4px 10px rgba(0,0,0,.22),0 0 0 3px #e8e3da" }}>{m.initial}</span>}
+                : <span style={{ width: 36, height: 36, borderRadius: "50%", background: t.accent, color: t.onAccent, display: "flex", alignItems: "center", justifyContent: "center", font: `700 14px ${S.grotesk}`, boxShadow: `0 4px 10px rgba(0,0,0,.22),0 0 0 3px ${t.map}` }}>{m.initial}</span>}
             </button>
           );
         })}
         <div aria-label="Tu ubicación" style={{ position: "absolute", top: "50%", left: "49%", transform: "translate(-50%,-50%)", width: 14, height: 14, borderRadius: "50%", background: "#3a6df0", boxShadow: "0 0 0 6px rgba(58,109,240,.18),0 0 0 2px #fff", zIndex: 2 }} />
         {sel && (
-          <div onClick={e => e.stopPropagation()} style={{ position: "absolute", left: 0, right: 0, bottom: 0, background: S.bg, borderRadius: "20px 20px 19px 19px", padding: "16px 18px 18px", boxShadow: "0 -12px 30px rgba(0,0,0,.16)", borderTop: `1px solid ${t.line}`, zIndex: 5, animation: "pilla-up .2s ease-out" }}>
+          <div onClick={e => e.stopPropagation()} style={{ position: "absolute", left: 0, right: 0, bottom: 0, background: t.raised, borderRadius: "20px 20px 19px 19px", padding: "16px 18px 18px", boxShadow: "0 -12px 30px rgba(0,0,0,.16)", borderTop: `1px solid ${t.line}`, zIndex: 5, animation: "pilla-up .2s ease-out" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
               <div style={{ font: `700 20px ${S.grotesk}`, letterSpacing: "-.02em" }}>{sel.name} · Tienda física</div>
               <button className="tap" onClick={() => setSel(null)} aria-label="Cerrar" style={{ font: `400 19px ${S.grotesk}`, color: t.mid, padding: 2 }}>✕</button>

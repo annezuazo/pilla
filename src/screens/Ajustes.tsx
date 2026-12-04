@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { PALETTE } from "../data";
 import { usePilla } from "../store";
-import { S, screenCol } from "../theme";
+import { S, makeTheme, screenCol, type Mode } from "../theme";
 import { Label, Title, Toggle } from "../components/ui";
 import { askNotifications, install, isIOS, isStandalone } from "../notify";
 
@@ -15,7 +15,7 @@ function useInstallAvailable() {
 }
 
 export function Ajustes() {
-  const { theme: t, accent, setAccent, notif, setNotif, follows, go, logout, showToast, user, isCloud } = usePilla();
+  const { theme: t, accent, setAccent, mode, setMode, notif, setNotif, follows, go, logout, showToast, user, isCloud } = usePilla();
   const canInstall = useInstallAvailable();
   const [iosHelp, setIosHelp] = useState(false);
   const accentName = PALETTE.find(o => o.hex === accent)?.name ?? "personalizado";
@@ -47,7 +47,7 @@ export function Ajustes() {
           <div style={{ background: t.accent, color: t.onAccent, borderRadius: 16, padding: 16, marginBottom: 18 }}>
             <div style={{ font: `700 17px ${S.grotesk}` }}>Instala PILLA en tu móvil</div>
             <div style={{ font: `400 13px/1.45 ${S.font}`, opacity: 0.85, marginTop: 6 }}>Con su icono, a pantalla completa y con avisos.</div>
-            <button className="tap" onClick={doInstall} style={{ marginTop: 12, background: S.paper, color: t.ink, borderRadius: 10, padding: "10px 16px", font: `700 13px ${S.grotesk}` }}>
+            <button className="tap" onClick={doInstall} style={{ marginTop: 12, background: S.paper, color: t.onPaper, borderRadius: 10, padding: "10px 16px", font: `700 13px ${S.grotesk}` }}>
               {canInstall ? "INSTALAR" : "CÓMO INSTALARLA"}
             </button>
             {iosHelp && (
@@ -60,13 +60,35 @@ export function Ajustes() {
           </div>
         )}
 
+        <Label style={{ padding: "4px 0 10px" }}>APARIENCIA</Label>
+        <div style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) minmax(0,1fr)", gap: 10, marginBottom: 22 }}>
+          {(["dark", "light"] as Mode[]).map(m => {
+            const p = makeTheme(accent, m);
+            const on = mode === m;
+            return (
+              <button key={m} className="tap" onClick={() => setMode(m)} aria-pressed={on}
+                style={{ borderRadius: 16, padding: 10, border: `2px solid ${on ? t.accent : t.line}`, background: "transparent", textAlign: "left" }}>
+                <span aria-hidden style={{ display: "block", height: 64, borderRadius: 10, background: p.bg, position: "relative", overflow: "hidden", border: `1px solid ${p.line}` }}>
+                  <span style={{ position: "absolute", left: 10, top: 10, width: 22, height: 22, borderRadius: 6, background: p.accent, transform: "rotate(-7deg)", boxShadow: m === "dark" ? `0 0 14px ${p.soft}` : "none" }} />
+                  <span style={{ position: "absolute", left: 40, top: 14, width: 46, height: 6, borderRadius: 3, background: p.ink, opacity: 0.85 }} />
+                  <span style={{ position: "absolute", left: 10, right: 10, bottom: 10, height: 14, borderRadius: 5, background: p.accent }} />
+                </span>
+                <span style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 9, font: `600 13px ${S.grotesk}` }}>
+                  {m === "dark" ? "Oscuro" : "Claro"}
+                  {on && <span style={{ color: t.accent }}>✓</span>}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
         <Label style={{ padding: "4px 0 4px" }}>COLOR DE LA APP</Label>
-        <div style={{ font: `400 12px/1.4 ${S.font}`, color: t.mid, marginBottom: 14 }}>El fondo es siempre blanco roto. Ahora: <strong style={{ color: t.ink }}>{accentName}</strong>.</div>
+        <div style={{ font: `400 12px/1.4 ${S.font}`, color: t.mid, marginBottom: 14 }}>Funciona en los dos modos. Ahora: <strong style={{ color: t.ink }}>{accentName}</strong>.</div>
         <div style={{ display: "flex", flexWrap: "wrap", gap: "16px 10px", paddingBottom: 6 }}>
           {PALETTE.map(o => (
             <button key={o.hex} className="tap" onClick={() => setAccent(o.hex)} aria-pressed={o.hex === accent} aria-label={`Color ${o.name}`}
               style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 8, width: 56 }}>
-              <span style={{ width: 46, height: 46, borderRadius: "50%", background: o.hex, boxShadow: o.hex === accent ? `0 0 0 3px ${S.bg},0 0 0 5px ${o.hex}` : "none" }} />
+              <span style={{ width: 46, height: 46, borderRadius: "50%", background: makeTheme(o.hex, mode).accent, boxShadow: o.hex === accent ? `0 0 0 3px ${t.bg},0 0 0 5px ${makeTheme(o.hex, mode).accent}` : "none" }} />
               <span style={{ font: `600 10px ${S.grotesk}`, color: t.mid }}>{o.name}</span>
             </button>
           ))}

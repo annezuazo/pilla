@@ -54,7 +54,7 @@ export function Inicio() {
       ) : hero ? (
         <button className="tap" onClick={() => openDeal(hero)} style={{ margin: "10px 18px 4px", background: t.accent, color: t.onAccent, borderRadius: 20, padding: 18, flexShrink: 0, display: "block", animation: "pilla-up .25s ease-out" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-            <span style={{ font: `600 10px ${S.mono}`, letterSpacing: ".16em", background: S.paper, color: t.ink, padding: "4px 8px", borderRadius: 4 }}>CHOLLAZO</span>
+            <span style={{ font: `600 10px ${S.mono}`, letterSpacing: ".16em", background: S.paper, color: t.onPaper, padding: "4px 8px", borderRadius: 4 }}>CHOLLAZO</span>
             <span style={{ font: `500 10px ${S.mono}`, letterSpacing: ".1em", opacity: 0.6 }}>SCORE {hero.score}</span>
           </div>
           <div style={{ font: `700 68px/0.85 ${S.grotesk}`, letterSpacing: "-.04em", margin: "14px 0 6px" }}>−{hero.off}%</div>
@@ -171,7 +171,7 @@ export function Detalle() {
           </div>
           <div style={{ position: "relative", height: 4, background: t.line, margin: "16px 0", borderRadius: 2 }} role="progressbar" aria-valuenow={d.progress} aria-valuemin={0} aria-valuemax={100}>
             <div style={{ position: "absolute", left: 0, top: 0, height: "100%", width: `${d.progress}%`, background: t.accent, borderRadius: 2 }} />
-            <div style={{ position: "absolute", left: `${d.progress}%`, top: "50%", transform: "translate(-50%,-50%)", width: 14, height: 14, borderRadius: "50%", background: t.accent, border: `3px solid ${S.bg}` }} />
+            <div style={{ position: "absolute", left: `${d.progress}%`, top: "50%", transform: "translate(-50%,-50%)", width: 14, height: 14, borderRadius: "50%", background: t.accent, border: `3px solid ${t.bg}` }} />
           </div>
           <div style={{ font: `600 13px/1.2 ${S.grotesk}` }}>{d.ends}</div>
         </div>

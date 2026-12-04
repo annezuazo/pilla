@@ -1,12 +1,14 @@
-import type { CSSProperties, ReactNode } from "react";
+import { useRef, type CSSProperties, type ReactNode } from "react";
+import { useFlowField } from "../lib/flow";
 import { usePilla } from "../store";
 import { S, label, rgba } from "../theme";
 
-export function Logo({ size }: { size: number }) {
+export function Logo({ size, animate = false }: { size: number; animate?: boolean }) {
   const { theme: t } = usePilla();
   return (
     <div
       aria-hidden
+      className={animate ? "pilla-drop" : undefined}
       style={{
         width: size, height: size, flexShrink: 0,
         background: t.accent, borderRadius: size * 0.29,
@@ -14,8 +16,9 @@ export function Logo({ size }: { size: number }) {
         font: `700 ${Math.round(size * 0.57)}px ${S.grotesk}`, color: S.paper,
         transform: "rotate(-7deg)",
         transition: "background .2s",
+        boxShadow: t.mode === "dark" && size >= 48 ? `0 0 ${Math.round(size * 0.45)}px ${rgba(t.accent, 0.38)}` : undefined,
       }}
-    >%</div>
+    ><span className={animate ? "pilla-pop" : undefined}>%</span></div>
   );
 }
 
@@ -146,3 +149,15 @@ export const Icon = {
   google: <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden><path d="M21 12.2c0 5-3.4 8.3-8.5 8.3a8.5 8.5 0 110-17c2.3 0 4.2.85 5.7 2.2l-2.4 2.3C14.4 7.5 13.3 7.1 12 7.1a5 5 0 100 9.9c2.7 0 4.4-1.6 4.7-3.8H12v-3z" /></svg>,
   apple: <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden><path d="M16.4 12.8c0-2.1 1.7-3.1 1.8-3.2-1-1.4-2.5-1.6-3-1.7-1.3-.13-2.5.76-3.1.76-.6 0-1.6-.74-2.6-.72-1.4.02-2.6.8-3.3 2-1.4 2.5-.36 6.1 1 8.1.66 1 1.4 2.1 2.5 2 1-.04 1.4-.66 2.6-.66 1.2 0 1.5.66 2.6.64 1.1-.02 1.8-1 2.5-2 .77-1.1 1.1-2.2 1.1-2.3-.02-.01-2.1-.81-2.1-3.2zM14.5 6.3c.55-.67.92-1.6.82-2.5-.79.03-1.7.53-2.3 1.2-.49.6-.94 1.5-.82 2.4.87.07 1.77-.45 2.3-1.1z" /></svg>,
 };
+
+/** Líneas vivas de fondo (como en la web), en el color de la app */
+export function LiveBg({ count = 12 }: { count?: number }) {
+  const { theme: t } = usePilla();
+  const cv = useRef<HTMLCanvasElement | null>(null);
+  const zone = useRef<HTMLElement | null>(null);
+  useFlowField(cv, zone, { hot: t.accent, cold: t.ink }, count);
+  return <canvas ref={el => { cv.current = el; zone.current = el?.parentElement ?? null; }} className="pilla-live" aria-hidden />;
+}
+
+/** Retraso de animación cómodo: rise(1.4) → aparece a los 1,4 s */
+export const rise = (delay: number): CSSProperties => ({ animationDelay: `${delay}s` });

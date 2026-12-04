@@ -12,7 +12,7 @@ body,
 }
 
 body {
-  background: #f4efe6;
+  background: #17110f;
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
   overscroll-behavior: none;
@@ -61,7 +61,7 @@ input:focus-visible {
   100% { background-position: 500px 0; }
 }
 .pilla-skel {
-  background: linear-gradient(90deg, #ede8df 25%, #f7f3ec 50%, #ede8df 75%);
+  background: linear-gradient(90deg, var(--skel1, #ede8df) 25%, var(--skel2, #f7f3ec) 50%, var(--skel1, #ede8df) 75%);
   background-size: 1000px 100%;
   animation: pilla-shimmer 1.5s ease-in-out infinite;
 }
@@ -75,6 +75,21 @@ input:focus-visible {
   from { transform: translateY(-120%) scale(.96); opacity: 0; }
   to { transform: none; opacity: 1; }
 }
+
+/* Entrada animada (login, bienvenida) */
+@keyframes pilla-drop {
+  from { transform: translateY(-160px) rotate(28deg); opacity: 0; }
+  to { transform: rotate(-7deg); opacity: 1; }
+}
+@keyframes pilla-pop { from { transform: scale(0); } to { transform: scale(1); } }
+@keyframes pilla-slide { from { transform: translateX(-24px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes pilla-rise { from { transform: translateY(18px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes pilla-glow { 50% { filter: brightness(1.12); } }
+.pilla-drop { animation: pilla-drop 1s .15s cubic-bezier(.3, 1.45, .45, 1) both; }
+.pilla-pop { display: inline-block; animation: pilla-pop .5s .95s cubic-bezier(.3, 1.8, .5, 1) both; }
+.pilla-slide { animation: pilla-slide .9s .65s cubic-bezier(.2, .8, .2, 1) both; }
+.pilla-rise { animation: pilla-rise .7s cubic-bezier(.2, .8, .2, 1) both; }
+.pilla-live { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 
 @media (prefers-reduced-motion: reduce) {
   .pilla-skel { animation: none; }
